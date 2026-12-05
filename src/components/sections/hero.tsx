@@ -12,7 +12,13 @@ import { duration, easeOutta } from "@/lib/motion";
 import { Section } from "@/components/ui/section";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
-import { getProductImage, heroProductImages, isolatedProductPhotos } from "@/lib/editorial-images";
+import {
+  christmasHeroProductImages,
+  getProductImage,
+  heroProductImages,
+  isolatedProductPhotos,
+} from "@/lib/editorial-images";
+import { useChristmasSeason } from "@/components/layout/christmas-touches";
 import type { DemoProduct } from "@/lib/catalogue";
 
 if (typeof window !== "undefined") {
@@ -34,6 +40,7 @@ function Hero({ products }: { products: DemoProduct[] }) {
   const [paused, setPaused] = React.useState(false);
   const product = products[index];
   const headingRef = React.useRef<HTMLHeadingElement>(null);
+  const christmas = useChristmasSeason();
 
   React.useEffect(() => {
     if (paused || products.length <= 1) return;
@@ -93,7 +100,8 @@ function Hero({ products }: { products: DemoProduct[] }) {
     );
   }
 
-  const dedicatedHeroImage = heroProductImages[product.slug];
+  const dedicatedHeroImage =
+    (christmas ? christmasHeroProductImages[product.slug] : undefined) ?? heroProductImages[product.slug];
   const image = dedicatedHeroImage ?? getProductImage(product.slug);
   // Without a dedicated wide hero shot, products with isolated studio
   // photography (square, product centered) get cropped hard by a full-bleed

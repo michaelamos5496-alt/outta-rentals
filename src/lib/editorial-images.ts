@@ -71,6 +71,14 @@ export const heroProductImages: Record<string, string> = {
 };
 
 /**
+ * Christmas-set versions of hero shots, swapped in 1 Dec – 6 Jan (same
+ * window as the festive logo/favicon). Falls back to `heroProductImages`.
+ */
+export const christmasHeroProductImages: Record<string, string> = {
+  "sony-fx3": "/equipment/sony-fx3-rig-christmas.jpg",
+};
+
+/**
  * Best-effort per-product photos for OUTTA's real inventory, keyed by
  * catalogue slug. Free stock libraries don't carry verified, model-specific
  * photography for pro cinema gear, so several visually-similar products
