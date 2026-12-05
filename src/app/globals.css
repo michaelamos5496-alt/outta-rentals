@@ -271,3 +271,30 @@
     animation-play-state: paused;
   }
 }
+/* Seasonal string lights under the navbar (see christmas-touches.tsx). */
+.festive-lights::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 1px;
+  height: 1px;
+  background: oklch(0.25 0.05 143 / 55%);
+}
+.festive-bulb {
+  position: relative;
+  display: block;
+  width: 6px;
+  height: 9px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--bulb);
+  box-shadow: 0 0 6px 1px var(--bulb);
+  animation: festive-twinkle 3s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+@keyframes festive-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festive-bulb { animation: none; }
+}

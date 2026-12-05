@@ -30,6 +30,7 @@ import { Modal } from "@/components/ui/modal";
 import { useMobileNav } from "@/components/layout/mobile-nav-provider";
 import { useKit } from "@/components/kit/kit-provider";
 import { formatPrice } from "@/lib/currency";
+import { FestiveLights } from "@/components/layout/christmas-touches";
 
 function useDebouncedValue<T>(value: T, delayMs: number): T {
   const [debounced, setDebounced] = React.useState(value);
@@ -415,7 +416,7 @@ function Navbar() {
           the page's content width. */}
       <nav
         className={cn(
-          "w-full bg-brand transition-shadow",
+          "relative w-full bg-brand transition-shadow",
           scrolled ? "shadow-lg" : ""
         )}
         style={{ transitionDuration: `${duration.fast * 1000}ms` }}
@@ -500,6 +501,7 @@ function Navbar() {
             </div>
           </div>
         </Container>
+        <FestiveLights />
       </nav>
 
       <Modal
