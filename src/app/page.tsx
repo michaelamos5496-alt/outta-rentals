@@ -26,6 +26,7 @@ import { getAllPackages } from "@/lib/packages";
  */
 const HERO_SLUGS = [
   "sony-fx3",
+  "sony-fx6",
   "aputure-600d",
   "aputure-600x",
   "amaran-200x-s",
