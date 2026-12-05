@@ -542,14 +542,25 @@ function Navbar() {
           >
             <Container className="flex h-full flex-col overflow-y-auto pb-8">
               <div className="flex h-16 shrink-0 items-center justify-between sm:h-20">
-                <Image
-                  src="/brand/outta-logo.png"
-                  unoptimized
-                  alt={siteConfig.name}
-                  width={595}
-                  height={225}
-                  className="h-8 w-auto"
-                />
+                {christmas ? (
+                  <Image
+                    src="/brand/outta-logo-christmas.png"
+                    unoptimized
+                    alt={siteConfig.name}
+                    width={990}
+                    height={475}
+                    className="h-10 w-auto"
+                  />
+                ) : (
+                  <Image
+                    src="/brand/outta-logo.png"
+                    unoptimized
+                    alt={siteConfig.name}
+                    width={595}
+                    height={225}
+                    className="h-8 w-auto"
+                  />
+                )}
                 <Button
                   variant="ghost"
                   size="icon"
