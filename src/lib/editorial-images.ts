@@ -76,6 +76,22 @@ export const heroProductImages: Record<string, string> = {
  */
 export const christmasHeroProductImages: Record<string, string> = {
   "sony-fx3": "/equipment/sony-fx3-rig-christmas.jpg",
+  "aputure-600d": "/equipment/aputure-600d-rig-christmas.jpg",
+  "blackmagic-6k-pro": "/equipment/blackmagic-6k-pro-rig-christmas.jpg",
+  "sigma-18-35mm": "/equipment/sigma-18-35mm-rig-christmas.jpg",
+  "heavy-duty-tripod": "/equipment/heavy-duty-tripod-rig-christmas.jpg",
+  "aputure-600x": "/equipment/aputure-600x-rig-christmas.jpg",
+  "amaran-200x-s": "/equipment/amaran-200x-s-rig-christmas.jpg",
+  "c-stand-kit": "/equipment/c-stand-kit-rig-christmas.jpg",
+  "red-helium": "/equipment/red-helium-rig-christmas.jpg",
+  "arri-alexa-mini": "/equipment/arri-alexa-mini-rig-christmas.jpg",
+  "blackmagic-6k": "/equipment/blackmagic-6k-rig-christmas.jpg",
+  "blackmagic-pyxis-6k": "/equipment/blackmagic-pyxis-6k-forest-rig-christmas.jpg",
+  "dzofilm-pictor-zoom-12-25mm-t2-8": "/equipment/dzofilm-pictor-zoom-12-25mm-t2-8-rig-christmas.jpg",
+  "dzofilm-vespid-prime-set-16-125mm": "/equipment/dzofilm-vespid-prime-set-16-125mm-rig-christmas.jpg",
+  "laowa-12mm-ef": "/equipment/laowa-12mm-ef-rig-christmas.jpg",
+  "dzofilm-pictor-zoom-50-125mm-t2-8": "/equipment/dzofilm-pictor-zoom-50-125mm-t2-8-rig-christmas.jpg",
+  "dzofilm-pictor-zoom-20-55mm-t2-8": "/equipment/dzofilm-pictor-zoom-20-55mm-t2-8-rig-christmas.jpg",
 };
 
 /**
