@@ -30,7 +30,7 @@ import { Modal } from "@/components/ui/modal";
 import { useMobileNav } from "@/components/layout/mobile-nav-provider";
 import { useKit } from "@/components/kit/kit-provider";
 import { formatPrice } from "@/lib/currency";
-import { FestiveLights } from "@/components/layout/christmas-touches";
+import { FestiveLights, useChristmasSeason } from "@/components/layout/christmas-touches";
 
 function useDebouncedValue<T>(value: T, delayMs: number): T {
   const [debounced, setDebounced] = React.useState(value);
@@ -404,6 +404,7 @@ function Navbar() {
   const [searchOpen, setSearchOpen] = React.useState(false);
   const { itemCount, openDrawer, hydrated } = useKit();
   const pathname = usePathname();
+  const christmas = useChristmasSeason();
 
   return (
     <header data-slot="navbar" className="sticky top-0 z-40 w-full">
@@ -427,15 +428,30 @@ function Navbar() {
               href="/"
               className="inline-flex shrink-0 items-center rounded-lg bg-white px-3 py-1.5 sm:px-4 sm:py-2"
             >
-              <Image
-                src="/brand/outta-logo.png"
-                unoptimized
-                alt={siteConfig.name}
-                width={595}
-                height={225}
-                priority
-                className="h-8 w-auto sm:h-9"
-              />
+              {/* Christmas edition (Santa hat + holly) 1 Dec – 6 Jan; it's a
+                  taller crop, so it gets a touch more height to keep the
+                  wordmark the same size. */}
+              {christmas ? (
+                <Image
+                  src="/brand/outta-logo-christmas.png"
+                  unoptimized
+                  alt={siteConfig.name}
+                  width={990}
+                  height={475}
+                  priority
+                  className="h-9 w-auto sm:h-10"
+                />
+              ) : (
+                <Image
+                  src="/brand/outta-logo.png"
+                  unoptimized
+                  alt={siteConfig.name}
+                  width={595}
+                  height={225}
+                  priority
+                  className="h-8 w-auto sm:h-9"
+                />
+              )}
             </Link>
 
             <ul className="hidden h-full items-stretch gap-6 lg:flex">

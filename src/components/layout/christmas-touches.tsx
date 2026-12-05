@@ -152,4 +152,4 @@ function Snowfall() {
   );
 }
 
-export { FestiveLights, Snowfall, isChristmasSeason };
+export { FestiveLights, Snowfall, isChristmasSeason, useChristmasSeason };
