@@ -152,4 +152,46 @@ function Snowfall() {
   );
 }
 
-export { FestiveLights, Snowfall, isChristmasSeason, useChristmasSeason };
+/**
+ * Swaps the tab icon (and the iOS home-screen icon) for the Santa-hat
+ * camera during the season. The <link> tags come from the root layout's
+ * metadata, which is cached server-side, so the swap happens here in the
+ * browser instead — same date rule as everything else in this file.
+ */
+function ChristmasFavicon() {
+  const active = useChristmasSeason();
+  React.useEffect(() => {
+    if (!active) return;
+    const swapped: { el: HTMLLinkElement; href: string; type: string | null }[] = [];
+    const done = new WeakSet<HTMLLinkElement>();
+    const swap = (selector: string, href: string) => {
+      document.head.querySelectorAll<HTMLLinkElement>(selector).forEach((el) => {
+        if (done.has(el)) return;
+        done.add(el);
+        swapped.push({ el, href: el.getAttribute("href") ?? "", type: el.getAttribute("type") });
+        el.setAttribute("href", href);
+        el.setAttribute("type", "image/png");
+      });
+    };
+    const swapAll = () => {
+      swap('link[rel="icon"], link[rel="shortcut icon"]', "/brand/outta-favicon-christmas.png");
+      swap('link[rel="apple-touch-icon"]', "/brand/outta-apple-touch-christmas.png");
+    };
+    swapAll();
+    // Next.js can insert its metadata <link>s again after hydration (and on
+    // some navigations) — catch those too, or the plain icon wins.
+    const observer = new MutationObserver(swapAll);
+    observer.observe(document.head, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      for (const { el, href, type } of swapped) {
+        el.setAttribute("href", href);
+        if (type) el.setAttribute("type", type);
+        else el.removeAttribute("type");
+      }
+    };
+  }, [active]);
+  return null;
+}
+
+export { ChristmasFavicon, FestiveLights, Snowfall, isChristmasSeason, useChristmasSeason };
