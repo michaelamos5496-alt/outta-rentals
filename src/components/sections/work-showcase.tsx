@@ -1,24 +1,30 @@
 "use client";
 
+import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Camera } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Camera, ChevronLeft, ChevronRight } from "lucide-react";
 
-import { slideUp, staggerContainer, viewportOnce } from "@/lib/motion";
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import { Button } from "@/components/ui/button";
 import { AutoplayVideo } from "@/components/ui/autoplay-video";
+import { SlideIndicators, scrollToSlide, useSlideIndex } from "@/components/ui/slide-indicators";
 import { getProductBySlug } from "@/lib/catalogue";
 import { workProjects, type WorkProject } from "@/lib/content/work";
-import { cn } from "@/lib/utils";
 
-/** Homepage strip of real BTS shoots from /work (newest first, up to 3). */
+/**
+ * Homepage "Shot on OUTTA" slider of real BTS shoots (newest first, up to 6):
+ * one full-width slide at a time on every screen size — swipe on touch,
+ * arrows + dots on desktop.
+ */
 function WorkShowcase() {
-  const shown = workProjects.slice(0, 3);
+  const shown = workProjects.slice(0, 6);
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+  const active = useSlideIndex(scrollRef, shown.length);
+
   if (shown.length === 0) return null;
-  const [lead, ...rest] = shown;
+  const go = (i: number) => scrollToSlide(scrollRef, (i + shown.length) % shown.length);
 
   return (
     <Section className="border-t border-border">
@@ -32,26 +38,48 @@ function WorkShowcase() {
         </p>
       </div>
 
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={viewportOnce}
-        variants={staggerContainer(0.08)}
-        className="mt-10 flex flex-col gap-4"
-      >
-        <motion.div variants={slideUp()}>
-          <ShowcaseCard project={lead} featured />
-        </motion.div>
-        {rest.length > 0 ? (
-          <div className="grid gap-4 sm:grid-cols-2">
-            {rest.map((p) => (
-              <motion.div key={p.slug} variants={slideUp()}>
-                <ShowcaseCard project={p} />
-              </motion.div>
-            ))}
-          </div>
+      <div className="relative mt-10">
+        <div
+          ref={scrollRef}
+          className="scrollbar-none flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl"
+          aria-roledescription="carousel"
+          aria-label="Productions shot on OUTTA"
+        >
+          {shown.map((p, i) => (
+            <div
+              key={p.slug}
+              className="w-full shrink-0 snap-center"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${shown.length}: ${p.title}`}
+            >
+              <ShowcaseSlide project={p} priority={i === 0} />
+            </div>
+          ))}
+        </div>
+
+        {shown.length > 1 ? (
+          <>
+            <button
+              type="button"
+              onClick={() => go(active - 1)}
+              className="absolute top-1/2 left-4 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-md transition hover:bg-white sm:flex"
+              aria-label="Previous production"
+            >
+              <ChevronLeft className="size-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(active + 1)}
+              className="absolute top-1/2 right-4 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-md transition hover:bg-white sm:flex"
+              aria-label="Next production"
+            >
+              <ChevronRight className="size-5" />
+            </button>
+          </>
         ) : null}
-      </motion.div>
+      </div>
+
+      <SlideIndicators count={shown.length} active={active} onSelect={go} className="mt-5" />
 
       <div className="mt-8 flex justify-center">
         <Button asChild variant="outline">
@@ -64,7 +92,7 @@ function WorkShowcase() {
   );
 }
 
-function ShowcaseCard({ project, featured = false }: { project: WorkProject; featured?: boolean }) {
+function ShowcaseSlide({ project, priority }: { project: WorkProject; priority: boolean }) {
   const gear = project.equipmentUsed
     .map((e) => getProductBySlug(e.productSlug)?.name)
     .filter(Boolean)
@@ -74,12 +102,9 @@ function ShowcaseCard({ project, featured = false }: { project: WorkProject; fea
   return (
     <Link
       href={`/work/${project.slug}`}
-      className={cn(
-        "group relative block overflow-hidden rounded-2xl bg-muted",
-        featured ? "aspect-[4/5] sm:aspect-[21/9]" : "aspect-[4/3]"
-      )}
+      className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-muted sm:aspect-[21/9]"
     >
-      {featured && project.heroVideo ? (
+      {project.heroVideo ? (
         <AutoplayVideo
           src={project.heroVideo.src}
           poster={project.heroVideo.poster}
@@ -91,7 +116,8 @@ function ShowcaseCard({ project, featured = false }: { project: WorkProject; fea
           src={project.cover}
           alt={`${project.title} behind the scenes`}
           fill
-          sizes={featured ? "100vw" : "(min-width: 640px) 50vw, 100vw"}
+          priority={priority}
+          sizes="100vw"
           className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
         />
       )}
@@ -106,12 +132,12 @@ function ShowcaseCard({ project, featured = false }: { project: WorkProject; fea
         </span>
       </div>
 
-      <div className={cn("pointer-events-none absolute inset-x-0 bottom-0 text-white", featured ? "p-6 sm:p-10" : "p-5")}>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 text-white sm:p-10 sm:px-20">
         <p className="font-mono text-xs tracking-[0.08em] text-white/70 uppercase">
           {project.location} · {project.year}
         </p>
-        <h3 className={cn("mt-2", featured ? "text-h1" : "text-h3")}>{project.title}</h3>
-        {featured ? <p className="mt-3 hidden max-w-xl text-white/80 sm:block">{project.summary}</p> : null}
+        <h3 className="text-h1 mt-2">{project.title}</h3>
+        <p className="mt-3 hidden max-w-xl text-white/80 sm:block">{project.summary}</p>
         {gear ? (
           <p className="mt-3 flex items-center gap-1.5 text-sm text-white/70">
             <Camera className="size-3.5 shrink-0" />
