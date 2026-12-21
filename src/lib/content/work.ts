@@ -14,6 +14,9 @@ export interface WorkImage {
   src: string;
   alt: string;
   caption?: string;
+  /** Real pixel size, so the gallery keeps the photo's own shape. */
+  width?: number;
+  height?: number;
 }
 
 export interface WorkCredit {
@@ -40,13 +43,52 @@ export interface WorkProject {
 }
 
 /**
- * Placeholder BTS entries for layout and tone. No real clients or
- * productions are represented — every title, name and credit is a sample,
- * and every image is existing site photography standing in for real BTS.
+ * BTS entries. "blacko-zama" is real (photos in public/work/blacko-zama,
+ * from the shoot's Drive folder). Every "Sample Project" entry is a
+ * placeholder: sample names and credits, with existing site photography
+ * standing in for real BTS.
  * `equipmentUsed` links to real catalogue slugs so the gear list can be
  * added to a kit, not just displayed as text.
  */
 export const workProjects: WorkProject[] = [
+  {
+    slug: "blacko-zama",
+    title: "Blacko Zama",
+    productionType: "Music Video",
+    client: "Blacko Zama",
+    location: "Accra",
+    year: "2026",
+    summary:
+      "A Steadicam-led shoot in a grand mansion location, built around the ARRI Alexa Mini and a DZOFilm Pictor zoom.",
+    story:
+      "The production took over a mansion for the day, with long Steadicam moves through hallways, doorways and a sunlit study. The ARRI Alexa Mini was built light for the Steadicam with a DZOFilm Pictor 12–25mm zoom and a Tilta matte box, so the operator could reframe without stopping for lens changes.\n\nA SmallHD monitor kept the director and crew on the frame for every take, from the corridor walk-throughs to the close work at the desk.",
+    cover: "/work/blacko-zama/bts-9772.jpg",
+    gallery: [
+      { src: "/work/blacko-zama/bts-9740.jpg", alt: "Camera package open in its cases", caption: "Fresh out of the cases", width: 1125, height: 2000 },
+      { src: "/work/blacko-zama/bts-9736.jpg", alt: "Crew building the ARRI Alexa Mini rig", caption: "Building the Alexa Mini", width: 1125, height: 2000 },
+      { src: "/work/blacko-zama/bts-9738.jpg", alt: "ARRI Alexa Mini balanced on a Steadicam arm", caption: "Balancing the Steadicam", width: 1125, height: 2000 },
+      { src: "/work/blacko-zama/bts-9744.jpg", alt: "Alexa Mini Steadicam build with SmallHD monitor", caption: "Alexa Mini, Pictor 12–25mm and SmallHD", width: 1125, height: 2000 },
+      { src: "/work/blacko-zama/bts-9746.jpg", alt: "Hallway of the mansion location", caption: "The location", width: 1125, height: 2000 },
+      { src: "/work/blacko-zama/bts-9743.jpg", alt: "Crew gathered around the camera", caption: "Lining up the next setup", width: 1125, height: 2000 },
+      { src: "/work/blacko-zama/bts-9749.jpg", alt: "Steadicam operator suited up in the vest", caption: "Suited up", width: 1125, height: 2000 },
+      { src: "/work/blacko-zama/bts-9750.jpg", alt: "Steadicam operator rehearsing in the study", caption: "Rehearsing the move", width: 1125, height: 2000 },
+      { src: "/work/blacko-zama/bts-9752.jpg", alt: "Steadicam operator with the full rig", caption: "Steadicam on the move", width: 1125, height: 2000 },
+      { src: "/work/blacko-zama/bts-9769.jpg", alt: "Operator following talent down the corridor", caption: "Following the talent", width: 2000, height: 1125 },
+      { src: "/work/blacko-zama/bts-9760.jpg", alt: "Operator framed through a doorway", caption: "Through the doorway", width: 2000, height: 1125 },
+      { src: "/work/blacko-zama/bts-9767.jpg", alt: "Operator at the door with crew outside", caption: "Between setups", width: 2000, height: 1125 },
+      { src: "/work/blacko-zama/bts-9772.jpg", alt: "Operator filming talent at the desk", caption: "Rolling on the desk scene", width: 2000, height: 1125 },
+      { src: "/work/blacko-zama/bts-9775.jpg", alt: "Crew talking through the scene with talent", caption: "Talking through the scene", width: 2000, height: 1125 },
+      { src: "/work/blacko-zama/bts-9765.jpg", alt: "SmallHD monitor showing the frame", caption: "Checking the frame", width: 2000, height: 1125 },
+      { src: "/work/blacko-zama/bts-9780.jpg", alt: "Close-up on the monitor during a take", caption: "On the monitor", width: 2000, height: 1125 },
+      { src: "/work/blacko-zama/bts-9783.jpg", alt: "Crew calling the next shot", caption: "Calling the shot", width: 2000, height: 1125 },
+    ],
+    credits: [],
+    equipmentUsed: [
+      { productSlug: "arri-alexa-mini", quantity: 1 },
+      { productSlug: "dzofilm-pictor-zoom-12-25mm-t2-8", quantity: 1 },
+      { productSlug: "smallhd-dir-monitor", quantity: 1 },
+    ],
+  },
   {
     slug: "sample-project-01",
     title: "Sample Project 01",

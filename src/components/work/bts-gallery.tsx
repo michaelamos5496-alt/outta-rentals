@@ -42,7 +42,10 @@ export function BtsGallery({ images }: { images: WorkImage[] }) {
   return (
     <>
       <div className="columns-1 gap-3 sm:columns-2 lg:columns-3 [&>*]:mb-3">
-        {images.map((img, i) => (
+        {images.map((img, i) => {
+          // Real photos carry their own size; placeholders alternate shapes.
+          const tall = img.width && img.height ? img.height > img.width : i % 3 === 1;
+          return (
           <button
             key={`${img.src}-${i}`}
             type="button"
@@ -53,11 +56,11 @@ export function BtsGallery({ images }: { images: WorkImage[] }) {
             <Image
               src={img.src}
               alt={img.alt}
-              width={1200}
-              height={i % 3 === 1 ? 1500 : 800}
+              width={img.width ?? 1200}
+              height={img.height ?? (tall ? 1500 : 800)}
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               className={`w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
-                i % 3 === 1 ? "aspect-[4/5]" : "aspect-[3/2]"
+                img.width && img.height ? "" : tall ? "aspect-[4/5]" : "aspect-[3/2]"
               }`}
             />
             {img.caption ? (
@@ -66,7 +69,8 @@ export function BtsGallery({ images }: { images: WorkImage[] }) {
               </span>
             ) : null}
           </button>
-        ))}
+          );
+        })}
       </div>
 
       <AnimatePresence>

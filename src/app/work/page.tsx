@@ -84,7 +84,7 @@ export default function WorkPage() {
             OUTTA gear, then rent the exact setup they used.
           </p>
           <p className="text-small mx-auto mt-3 max-w-xl">
-            Placeholder projects for illustration. No real clients are represented.
+            Entries titled &ldquo;Sample Project&rdquo; are placeholders for illustration.
           </p>
         </div>
 
