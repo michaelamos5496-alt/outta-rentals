@@ -6,6 +6,7 @@ import { categorySlugs } from "@/lib/catalogue/categories";
 import { fetchAllProducts } from "@/lib/catalogue/db";
 import { getAllPackages } from "@/lib/packages";
 import { rentPages } from "@/lib/content/rent-pages";
+import { workProjects } from "@/lib/content/work";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await fetchAllProducts();
@@ -20,7 +21,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/services/delivery-collection`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.5 },
     ...(showWorkSection
-      ? [{ url: `${SITE_URL}/work`, changeFrequency: "weekly" as const, priority: 0.6 }]
+      ? [
+          { url: `${SITE_URL}/work`, changeFrequency: "weekly" as const, priority: 0.6 },
+          ...workProjects.map((p) => ({
+            url: `${SITE_URL}/work/${p.slug}`,
+            changeFrequency: "monthly" as const,
+            priority: 0.5,
+          })),
+        ]
       : []),
     { url: `${SITE_URL}/contact`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/legal/terms`, changeFrequency: "yearly", priority: 0.2 },

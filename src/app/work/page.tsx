@@ -84,11 +84,9 @@ export default function WorkPage() {
             Real sets, real crews, our kit. See what productions shot with
             OUTTA gear, then rent the exact setup they used.
           </p>
-          <p className="text-small mx-auto mt-3 max-w-xl">
-            Entries titled &ldquo;Sample Project&rdquo; are placeholders for illustration.
-          </p>
         </div>
 
+        {types.length > 2 ? (
         <div className="mt-10 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Filter by production type">
           {types.map((t) => (
             <button
@@ -108,6 +106,7 @@ export default function WorkPage() {
             </button>
           ))}
         </div>
+        ) : null}
       </Section>
 
       <Section spacing="none" containerWidth="full" className="pb-20 sm:pb-28">

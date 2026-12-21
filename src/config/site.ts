@@ -13,12 +13,12 @@ export const siteConfig = {
 const whatsappDigits = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/[^\d]/g, "");
 
 /**
- * The Work section (homepage showcase, /work, "Shot with this gear" links)
- * still holds sample projects. Hidden everywhere until real productions are
- * added to src/lib/content/work.ts and src/lib/placeholder-data.ts — then
- * set this to true.
+ * The Work section (homepage showcase, /work nav links, sitemap, search
+ * indexing, "Shot With This Gear" links on product pages). Shoots live in
+ * src/lib/content/work.ts. Set to false to hide it everywhere except by
+ * direct link.
  */
-export const showWorkSection = false;
+export const showWorkSection = true;
 
 export interface NavItem {
   label: string;

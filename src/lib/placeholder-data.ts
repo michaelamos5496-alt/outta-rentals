@@ -209,35 +209,6 @@ export const whyOutta: WhyOuttaPoint[] = [
   },
 ];
 
-export interface WorkShowcaseItem {
-  title: string;
-  productionType: string;
-  description: string;
-}
-
-export const workShowcase: WorkShowcaseItem[] = [
-  {
-    title: "Sample Project 01",
-    productionType: "Commercial",
-    description: "A brand campaign shot over three days with a full lighting package.",
-  },
-  {
-    title: "Sample Project 02",
-    productionType: "Documentary",
-    description: "A long-form documentary supported with a lightweight travel kit.",
-  },
-  {
-    title: "Sample Project 03",
-    productionType: "Music Video",
-    description: "A single-location shoot built around specialty lenses and haze.",
-  },
-  {
-    title: "Sample Project 04",
-    productionType: "Feature Film",
-    description: "A full crew production supplied with camera, grip and lighting.",
-  },
-];
-
 export interface ServiceItem {
   name: string;
   description: string;
