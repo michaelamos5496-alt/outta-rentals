@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
 import { BtsGallery } from "@/components/work/bts-gallery";
+import { BtsClips } from "@/components/work/bts-clips";
 import { WorkGearList } from "@/components/work/work-gear-list";
 import { getWorkProject, workProjects } from "@/lib/content/work";
 
@@ -74,14 +75,28 @@ export default async function WorkProjectPage({ params }: WorkProjectPageProps) 
 
       <Container width="full" className="mt-10 sm:mt-14">
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted sm:aspect-[21/9]">
-          <Image
-            src={project.cover}
-            alt={`${project.title} on set`}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
+          {project.heroVideo ? (
+            <video
+              src={project.heroVideo.src}
+              poster={project.heroVideo.poster}
+              muted
+              autoPlay
+              loop
+              playsInline
+              preload="metadata"
+              aria-label={`${project.title}: ${project.heroVideo.caption}`}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : (
+            <Image
+              src={project.cover}
+              alt={`${project.title} on set`}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          )}
         </div>
       </Container>
 
@@ -141,6 +156,21 @@ export default async function WorkProjectPage({ params }: WorkProjectPageProps) 
           <BtsGallery images={project.gallery} />
         </Container>
       </section>
+
+      {project.videos && project.videos.length > 0 ? (
+        <section className="border-t border-border py-14 sm:py-20">
+          <Container width="full">
+            <div className="mb-8 flex items-end justify-between gap-4">
+              <div>
+                <p className="text-label">Rolling</p>
+                <h2 className="text-h2 mt-2">BTS clips</h2>
+              </div>
+              <p className="text-small">{project.videos.length} clips</p>
+            </div>
+            <BtsClips clips={project.videos} />
+          </Container>
+        </section>
+      ) : null}
 
       <nav className="grid border-t border-border sm:grid-cols-2" aria-label="More projects">
         {[

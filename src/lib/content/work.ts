@@ -19,6 +19,16 @@ export interface WorkImage {
   height?: number;
 }
 
+export interface WorkVideo {
+  src: string;
+  poster: string;
+  caption: string;
+  /** Display length, e.g. "0:15". */
+  duration: string;
+  width: number;
+  height: number;
+}
+
 export interface WorkCredit {
   role: string;
   name: string;
@@ -36,7 +46,10 @@ export interface WorkProject {
   /** Longer behind-the-scenes write-up. */
   story: string;
   cover: string;
+  /** Muted looping clip shown in place of the cover photo. */
+  heroVideo?: WorkVideo;
   gallery: WorkImage[];
+  videos?: WorkVideo[];
   credits: WorkCredit[];
   equipmentUsed: WorkEquipmentUsed[];
   quote?: { text: string; author: string };
@@ -63,6 +76,7 @@ export const workProjects: WorkProject[] = [
     story:
       "The production took over a mansion for the day, with long Steadicam moves through hallways, doorways and a sunlit study. The ARRI Alexa Mini was built light for the Steadicam with a DZOFilm Pictor 12–25mm zoom and a Tilta matte box, so the operator could reframe without stopping for lens changes.\n\nA SmallHD monitor kept the director and crew on the frame for every take, from the corridor walk-throughs to the close work at the desk.",
     cover: "/work/blacko-zama/bts-9772.jpg",
+    heroVideo: { src: "/work/blacko-zama/clips/steadicam-walkthrough.mp4", poster: "/work/blacko-zama/clips/steadicam-walkthrough.jpg", caption: "Steadicam walk-through", duration: "0:15", width: 1280, height: 720 },
     gallery: [
       { src: "/work/blacko-zama/bts-9740.jpg", alt: "Camera package open in its cases", caption: "Fresh out of the cases", width: 1125, height: 2000 },
       { src: "/work/blacko-zama/bts-9736.jpg", alt: "Crew building the ARRI Alexa Mini rig", caption: "Building the Alexa Mini", width: 1125, height: 2000 },
@@ -81,6 +95,18 @@ export const workProjects: WorkProject[] = [
       { src: "/work/blacko-zama/bts-9765.jpg", alt: "SmallHD monitor showing the frame", caption: "Checking the frame", width: 2000, height: 1125 },
       { src: "/work/blacko-zama/bts-9780.jpg", alt: "Close-up on the monitor during a take", caption: "On the monitor", width: 2000, height: 1125 },
       { src: "/work/blacko-zama/bts-9783.jpg", alt: "Crew calling the next shot", caption: "Calling the shot", width: 2000, height: 1125 },
+    ],
+    videos: [
+      { src: "/work/blacko-zama/clips/rig-build.mp4", poster: "/work/blacko-zama/clips/rig-build.jpg", caption: "Building the Alexa Mini", duration: "0:05", width: 720, height: 1280 },
+      { src: "/work/blacko-zama/clips/steadicam-rehearsal.mp4", poster: "/work/blacko-zama/clips/steadicam-rehearsal.jpg", caption: "Steadicam rehearsal in the study", duration: "0:13", width: 720, height: 1280 },
+      { src: "/work/blacko-zama/clips/desk-scene.mp4", poster: "/work/blacko-zama/clips/desk-scene.jpg", caption: "Steadicam into the study", duration: "0:15", width: 1280, height: 720 },
+      { src: "/work/blacko-zama/clips/operator-and-cast.mp4", poster: "/work/blacko-zama/clips/operator-and-cast.jpg", caption: "Operator and cast lining up", duration: "0:15", width: 1280, height: 720 },
+      { src: "/work/blacko-zama/clips/corridor-crew.mp4", poster: "/work/blacko-zama/clips/corridor-crew.jpg", caption: "Crew in the corridor", duration: "0:15", width: 1280, height: 720 },
+      { src: "/work/blacko-zama/clips/operator-close-up.mp4", poster: "/work/blacko-zama/clips/operator-close-up.jpg", caption: "Operator on the rig", duration: "0:15", width: 720, height: 1280 },
+      { src: "/work/blacko-zama/clips/crew-at-desk.mp4", poster: "/work/blacko-zama/clips/crew-at-desk.jpg", caption: "Blocking the desk scene", duration: "0:11", width: 1280, height: 720 },
+      { src: "/work/blacko-zama/clips/haze-in-the-study.mp4", poster: "/work/blacko-zama/clips/haze-in-the-study.jpg", caption: "Haze in the study", duration: "0:12", width: 1280, height: 720 },
+      { src: "/work/blacko-zama/clips/monitor-and-operator.mp4", poster: "/work/blacko-zama/clips/monitor-and-operator.jpg", caption: "On the SmallHD", duration: "0:15", width: 1280, height: 720 },
+      { src: "/work/blacko-zama/clips/monitor-gold.mp4", poster: "/work/blacko-zama/clips/monitor-gold.jpg", caption: "The gold on the monitor", duration: "0:06", width: 1280, height: 720 },
     ],
     credits: [],
     equipmentUsed: [

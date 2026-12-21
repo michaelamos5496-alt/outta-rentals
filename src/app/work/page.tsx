@@ -57,6 +57,7 @@ function ProjectCard({ project, featured = false }: { project: WorkProject; feat
             {gearCount} {gearCount === 1 ? "item" : "items"} of kit
           </span>
           <span>{project.gallery.length} photos</span>
+          {project.videos?.length ? <span>{project.videos.length} clips</span> : null}
         </p>
       </div>
     </Link>
