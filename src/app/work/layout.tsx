@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 
 export default function WorkLayout({ children }: { children: React.ReactNode }) {
   // Sample projects only for now — see showWorkSection in src/config/site.ts.
-  if (!showWorkSection) notFound();
+  // Still viewable on the local dev server so the layout can be previewed.
+  if (!showWorkSection && process.env.NODE_ENV === "production") notFound();
   return children;
 }

@@ -199,7 +199,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
             {shotWithThis ? (
               <Link
-                href={`/work#${shotWithThis.slug}`}
+                href={`/work/${shotWithThis.slug}`}
                 className="mt-6 flex items-center gap-3 border border-border p-4 transition-colors hover:border-brand lg:hidden"
               >
                 <Clapperboard className="size-8 shrink-0 text-brand" strokeWidth={1.5} />

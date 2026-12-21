@@ -1,133 +1,168 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Check, Plus } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Camera } from "lucide-react";
 
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { AutoplayVideo } from "@/components/ui/autoplay-video";
 import { slideUp, viewportOnce } from "@/lib/motion";
-import { workProjects } from "@/lib/content/work";
-import { themeImages } from "@/lib/editorial-images";
-import { getProductBySlug } from "@/lib/catalogue";
-import { useKit } from "@/components/kit/kit-provider";
-import { formatPrice } from "@/lib/currency";
+import { workProjects, type WorkProject } from "@/lib/content/work";
+import { cn } from "@/lib/utils";
 
-function slugifyProductionType(value: string): string {
-  return value.toLowerCase().replace(/\s+/g, "-");
-}
+const ALL = "All";
 
-function EquipmentUsedItem({
-  productSlug,
-  quantity,
-}: {
-  productSlug: string;
-  quantity: number;
-}) {
-  const { addItem, items, openDrawer } = useKit();
-  // Stays "In Cart" for as long as the item is in the cart, so it can't be added twice by accident.
-  const added = items.some((i) => i.productSlug === productSlug);
-  const product = getProductBySlug(productSlug);
-
-
-  if (!product) return null;
-
+function ProjectCard({ project, featured = false }: { project: WorkProject; featured?: boolean }) {
+  const gearCount = project.equipmentUsed.reduce((n, e) => n + e.quantity, 0);
   return (
-    <div className="flex items-center justify-between gap-3 border border-border py-2.5 pr-2.5 pl-3.5">
-      <Link href={`/equipment/${product.slug}`} className="min-w-0 hover:text-brand">
-        <p className="truncate text-sm font-medium">
-          {product.name}
-          {quantity > 1 ? <span className="text-muted-foreground"> ×{quantity}</span> : null}
+    <Link
+      href={`/work/${project.slug}`}
+      className={cn(
+        "group relative block overflow-hidden rounded-2xl bg-muted",
+        featured ? "aspect-[4/5] sm:aspect-[21/9]" : "aspect-[4/5] sm:aspect-[4/3]"
+      )}
+    >
+      <Image
+        src={project.cover}
+        alt={`${project.title} behind the scenes`}
+        fill
+        priority={featured}
+        sizes={featured ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
+        className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+
+      <div className="absolute top-4 right-4 left-4 flex items-start justify-between">
+        <span className="rounded-sm bg-black/50 px-2 py-1 font-mono text-[0.6875rem] tracking-[0.08em] text-white uppercase backdrop-blur-sm">
+          {project.productionType}
+        </span>
+        <span className="flex size-10 items-center justify-center rounded-full bg-white text-black opacity-0 transition-all duration-300 group-hover:opacity-100 sm:-translate-y-1 sm:group-hover:translate-y-0">
+          <ArrowUpRight className="size-4" />
+        </span>
+      </div>
+
+      <div className={cn("absolute inset-x-0 bottom-0 text-white", featured ? "p-6 sm:p-10" : "p-5 sm:p-6")}>
+        <p className="font-mono text-xs tracking-[0.08em] text-white/70 uppercase">
+          {project.client} · {project.year}
         </p>
-        <p className="text-meta">{formatPrice(product.dayRate, product.currency)}/day</p>
-      </Link>
-      <Button
-        variant={added ? "secondary" : "outline"}
-        size="sm"
-        onClick={() => {
-          if (added) openDrawer();
-          else addItem(product.slug, quantity);
-        }}
-      >
-        {added ? <Check /> : <Plus />}
-        {added ? "In Cart" : "Add to Cart"}
-      </Button>
-    </div>
+        <h2 className={cn("mt-2", featured ? "text-h1" : "text-h3")}>{project.title}</h2>
+        {featured ? <p className="mt-3 hidden max-w-xl text-white/80 sm:block">{project.summary}</p> : null}
+        <p className="mt-3 flex items-center gap-4 text-sm text-white/70">
+          <span className="flex items-center gap-1.5">
+            <Camera className="size-3.5" />
+            {gearCount} {gearCount === 1 ? "item" : "items"} of kit
+          </span>
+          <span>{project.gallery.length} photos</span>
+        </p>
+      </div>
+    </Link>
   );
 }
 
 export default function WorkPage() {
+  const types = React.useMemo(
+    () => [ALL, ...Array.from(new Set(workProjects.map((p) => p.productionType)))],
+    []
+  );
+  const [filter, setFilter] = React.useState(ALL);
+  const visible = filter === ALL ? workProjects : workProjects.filter((p) => p.productionType === filter);
+  const [featured, ...rest] = visible;
+
   return (
     <>
       <Section spacing="compact" className="pt-16 sm:pt-20">
         <div className="text-center">
-          <Heading level="display" eyebrow="Work">
-            Built for the set.
+          <Heading level="display" eyebrow="Behind the scenes">
+            Shot on OUTTA.
           </Heading>
           <p className="text-body mx-auto mt-6 max-w-xl">
-            A sample of the kinds of productions OUTTA equipment supports.
-            Placeholder projects for illustration — no real clients are
-            represented.
+            Real sets, real crews, our kit. See what productions shot with
+            OUTTA gear, then rent the exact setup they used.
           </p>
+          <p className="text-small mx-auto mt-3 max-w-xl">
+            Placeholder projects for illustration. No real clients are represented.
+          </p>
+        </div>
+
+        <div className="mt-10 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Filter by production type">
+          {types.map((t) => (
+            <button
+              key={t}
+              type="button"
+              role="tab"
+              aria-selected={filter === t}
+              onClick={() => setFilter(t)}
+              className={cn(
+                "rounded-full border px-4 py-1.5 text-sm transition-colors",
+                filter === t
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"
+              )}
+            >
+              {t}
+            </button>
+          ))}
         </div>
       </Section>
 
-      <div className="border-t border-border">
-        {workProjects.map((project, i) => {
-          const themeSlug = slugifyProductionType(project.productionType);
-          return (
-            <motion.article
-              key={project.slug}
-              id={project.slug}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportOnce}
-              variants={slideUp()}
-              className="scroll-mt-20 border-b border-border"
+      <Section spacing="none" containerWidth="full" className="pb-20 sm:pb-28">
+        <AnimatePresence mode="popLayout">
+          {featured ? (
+            <motion.div
+              key={`featured-${featured.slug}`}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
             >
-              <Section spacing="compact">
-                <div
-                  className={`grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-16 ${
-                    i % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
-                  }`}
+              <ProjectCard project={featured} featured />
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+
+        {rest.length > 0 ? (
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <AnimatePresence mode="popLayout">
+              {rest.map((project, i) => (
+                <motion.div
+                  key={project.slug}
+                  layout
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.4, delay: i * 0.05 }}
                 >
-                  <div className="overflow-hidden rounded-xl">
-                    <AutoplayVideo
-                      src="/video/about.mp4"
-                      poster={themeImages[themeSlug]}
-                      alt={project.title}
-                      className="aspect-video w-full"
-                    />
-                  </div>
-                  <div>
-                    <Badge variant="technical">{project.productionType}</Badge>
-                    <h2 className="text-h2 mt-3">{project.title}</h2>
-                    <p className="text-body mt-3">{project.description}</p>
+                  <ProjectCard project={project} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+        ) : null}
+      </Section>
 
-                    <p className="text-label mt-6 mb-2">Equipment used — rent this kit</p>
-                    <div className="flex flex-col gap-2">
-                      {project.equipmentUsed.map((item) => (
-                        <EquipmentUsedItem
-                          key={item.productSlug}
-                          productSlug={item.productSlug}
-                          quantity={item.quantity}
-                        />
-                      ))}
-                    </div>
-
-                    <p className="text-label mt-6 mb-2">Story</p>
-                    <p className="text-body">{project.story}</p>
-                  </div>
-                </div>
-              </Section>
-            </motion.article>
-          );
-        })}
-      </div>
+      <Section spacing="compact" className="border-t border-border">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          variants={slideUp()}
+          className="flex flex-col items-center gap-6 text-center"
+        >
+          <Badge variant="technical">#ShotOnOUTTA</Badge>
+          <h2 className="text-h2 max-w-2xl">Shot something with our kit?</h2>
+          <p className="text-body max-w-xl">
+            Send us your behind-the-scenes photos and we&rsquo;ll feature your
+            production here, with full credits for you and your crew.
+          </p>
+          <Button asChild size="lg">
+            <Link href="/contact">Send us your BTS</Link>
+          </Button>
+        </motion.div>
+      </Section>
     </>
   );
 }
