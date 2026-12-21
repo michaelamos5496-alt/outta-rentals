@@ -102,7 +102,6 @@ export const workProjects: WorkProject[] = [
       { src: "/work/blacko-zama/clips/desk-scene.mp4", poster: "/work/blacko-zama/clips/desk-scene.jpg", caption: "Steadicam into the study", duration: "0:15", width: 1280, height: 720 },
       { src: "/work/blacko-zama/clips/operator-and-cast.mp4", poster: "/work/blacko-zama/clips/operator-and-cast.jpg", caption: "Operator and cast lining up", duration: "0:15", width: 1280, height: 720 },
       { src: "/work/blacko-zama/clips/corridor-crew.mp4", poster: "/work/blacko-zama/clips/corridor-crew.jpg", caption: "Crew in the corridor", duration: "0:15", width: 1280, height: 720 },
-      { src: "/work/blacko-zama/clips/operator-close-up.mp4", poster: "/work/blacko-zama/clips/operator-close-up.jpg", caption: "Operator on the rig", duration: "0:15", width: 720, height: 1280 },
       { src: "/work/blacko-zama/clips/crew-at-desk.mp4", poster: "/work/blacko-zama/clips/crew-at-desk.jpg", caption: "Blocking the desk scene", duration: "0:11", width: 1280, height: 720 },
       { src: "/work/blacko-zama/clips/haze-in-the-study.mp4", poster: "/work/blacko-zama/clips/haze-in-the-study.jpg", caption: "Haze in the study", duration: "0:12", width: 1280, height: 720 },
       { src: "/work/blacko-zama/clips/monitor-and-operator.mp4", poster: "/work/blacko-zama/clips/monitor-and-operator.jpg", caption: "On the SmallHD", duration: "0:15", width: 1280, height: 720 },
