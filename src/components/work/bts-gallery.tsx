@@ -3,7 +3,9 @@
 import * as React from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 
 import type { WorkImage } from "@/lib/content/work";
 import { MobileSlider } from "@/components/work/mobile-slider";
@@ -12,8 +14,12 @@ import { MobileSlider } from "@/components/work/mobile-slider";
  * Masonry grid of behind-the-scenes photos. Clicking one opens a full-screen
  * viewer with arrow-key / swipe-free button navigation and Esc to close.
  */
+const PHOTO_BATCH = 9;
+
 export function BtsGallery({ images }: { images: WorkImage[] }) {
   const [open, setOpen] = React.useState<number | null>(null);
+  // Desktop grid shows photos in batches; phones use the slider (all photos).
+  const [shown, setShown] = React.useState(PHOTO_BATCH);
 
   const close = React.useCallback(() => setOpen(null), []);
   const step = React.useCallback(
@@ -64,7 +70,7 @@ export function BtsGallery({ images }: { images: WorkImage[] }) {
 
       {/* sm and up: masonry grid. */}
       <div className="hidden gap-3 sm:block sm:columns-2 lg:columns-3 [&>*]:mb-3">
-        {images.map((img, i) => {
+        {images.slice(0, shown).map((img, i) => {
           // Real photos carry their own size; placeholders alternate shapes.
           const tall = img.width && img.height ? img.height > img.width : i % 3 === 1;
           return (
@@ -94,6 +100,15 @@ export function BtsGallery({ images }: { images: WorkImage[] }) {
           );
         })}
       </div>
+      {shown < images.length ? (
+        <div className="mt-8 hidden justify-center sm:flex">
+          <Button variant="outline" onClick={() => setShown((n) => n + PHOTO_BATCH)}>
+            <Plus />
+            View more
+            <span className="text-muted-foreground">({images.length - shown} more photos)</span>
+          </Button>
+        </div>
+      ) : null}
 
       <AnimatePresence>
         {current ? (

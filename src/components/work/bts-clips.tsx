@@ -3,7 +3,9 @@
 import * as React from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, Plus, X } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 
 import type { WorkVideo } from "@/lib/content/work";
 import { MobileSlider } from "@/components/work/mobile-slider";
@@ -13,8 +15,12 @@ import { MobileSlider } from "@/components/work/mobile-slider";
  * (muted preview) or opened, so a page of clips doesn't download every file
  * on load. Clicking opens a full-screen player with sound and controls.
  */
+const CLIP_BATCH = 6;
+
 export function BtsClips({ clips }: { clips: WorkVideo[] }) {
   const [open, setOpen] = React.useState<number | null>(null);
+  // Desktop grid shows clips in batches; phones use the slider (all clips).
+  const [shown, setShown] = React.useState(CLIP_BATCH);
   const close = React.useCallback(() => setOpen(null), []);
   const step = React.useCallback(
     (dir: 1 | -1) => setOpen((i) => (i === null ? i : (i + dir + clips.length) % clips.length)),
@@ -50,10 +56,19 @@ export function BtsClips({ clips }: { clips: WorkVideo[] }) {
 
       {/* sm and up: masonry grid. */}
       <div className="hidden gap-3 sm:block sm:columns-2 lg:columns-3 [&>*]:mb-3">
-        {clips.map((clip, i) => (
+        {clips.slice(0, shown).map((clip, i) => (
           <ClipTile key={clip.src} clip={clip} onOpen={() => setOpen(i)} />
         ))}
       </div>
+      {shown < clips.length ? (
+        <div className="mt-8 hidden justify-center sm:flex">
+          <Button variant="outline" onClick={() => setShown((n) => n + CLIP_BATCH)}>
+            <Plus />
+            View more
+            <span className="text-muted-foreground">({clips.length - shown} more clips)</span>
+          </Button>
+        </div>
+      ) : null}
 
       <AnimatePresence>
         {current ? (
