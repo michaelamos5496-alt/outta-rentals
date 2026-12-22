@@ -125,9 +125,9 @@ export const workProjects: WorkProject[] = [
     location: "Accra",
     year: "2026",
     summary:
-      "A two-location music video: a sunset beach party with a full cast, then an intimate interior set, shot on OUTTA cine primes.",
+      "A two-location music video: a sunset beach party with a full cast, then an intimate interior set, shot on the ARRI Alexa Mini with OUTTA cine primes.",
     story:
-      "The day started outdoors with a large cast on a beach party set, rolling through golden hour and into the night under big soft sources. Monitoring stayed on SmallHD throughout, with a handheld monitor so the director could move with the action.\n\nThe second half moved inside to a styled lounge, with the camera built around a 35mm cine prime for close, moody coverage of the artist by the window.",
+      "The day started outdoors with a large cast on a beach party set, rolling through golden hour and into the night under big soft sources. Monitoring stayed on SmallHD throughout, with a handheld monitor so the director could move with the action.\n\nThe second half moved inside to a styled lounge, with the Alexa Mini built around a 35mm cine prime for close, moody coverage of the artist by the window.",
     cover: "/work/sark/bts-9572.jpg",
     heroVideo: { src: "/work/sark/clips/sunset-rig.mp4", poster: "/work/sark/clips/sunset-rig.jpg", caption: "Sunset on the party set", duration: "0:15", width: 1280, height: 720 },
     gallery: [
@@ -167,6 +167,7 @@ export const workProjects: WorkProject[] = [
     ],
     credits: [],
     equipmentUsed: [
+      { productSlug: "arri-alexa-mini", quantity: 1 },
       { productSlug: "dzofilm-vespid-prime-set-16-125mm", quantity: 1 },
       { productSlug: "teradek-wireless-video-transmitter", quantity: 1 },
       { productSlug: "smallhd-dir-monitor", quantity: 1 },
