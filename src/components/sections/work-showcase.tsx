@@ -134,7 +134,7 @@ function ShowcaseSlide({ project, priority }: { project: WorkProject; priority: 
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 text-white sm:p-10 sm:px-20">
         <p className="font-mono text-xs tracking-[0.08em] text-white/70 uppercase">
-          {project.location} · {project.year}
+          {project.client} · {project.location} · {project.year}
         </p>
         <h3 className="text-h1 mt-2">{project.title}</h3>
         <p className="mt-3 hidden max-w-xl text-white/80 sm:block">{project.summary}</p>

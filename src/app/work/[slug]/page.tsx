@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: WorkProjectPageProps): Promis
   const { slug } = await params;
   const project = getWorkProject(slug);
   return {
-    title: project ? `${project.title}: Behind the Scenes` : "Project Not Found",
+    title: project ? `${project.title} (${project.client}): Behind the Scenes` : "Project Not Found",
     description: project?.summary,
     openGraph: project ? { images: [project.cover] } : undefined,
   };
@@ -39,7 +39,7 @@ export default async function WorkProjectPage({ params }: WorkProjectPageProps) 
   const next = workProjects[(index + 1) % workProjects.length];
 
   const meta = [
-    { label: "Client", value: project.client },
+    { label: project.productionType === "Music Video" ? "Artist" : "Client", value: project.client },
     { label: "Type", value: project.productionType },
     { label: "Location", value: project.location },
     { label: "Year", value: project.year },

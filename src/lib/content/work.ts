@@ -111,15 +111,15 @@ export const workProjects: WorkProject[] = [
   },
   {
     slug: "blacko-zama",
-    title: "Blacko Zama",
-    productionType: "Music Video",
-    client: "Blacko Zama",
+    title: "Zama",
+    productionType: "Commercial",
+    client: "Blacko",
     location: "Accra",
     year: "2026",
     summary:
-      "A Steadicam-led shoot in a grand mansion location, built around the ARRI Alexa Mini and a DZOFilm Pictor zoom.",
+      "A commercial for Blacko's Zama concert, shot Steadicam-first in a grand mansion on the ARRI Alexa Mini and a DZOFilm Pictor zoom.",
     story:
-      "The production took over a mansion for the day, with long Steadicam moves through hallways, doorways and a sunlit study. The ARRI Alexa Mini was built light for the Steadicam with a DZOFilm Pictor 12–25mm zoom and a Tilta matte box, so the operator could reframe without stopping for lens changes.\n\nA SmallHD monitor kept the director and crew on the frame for every take, from the corridor walk-throughs to the close work at the desk.",
+      "To promote the Zama concert, the production took over a mansion for the day, with long Steadicam moves through hallways, doorways and a sunlit study. The ARRI Alexa Mini was built light for the Steadicam with a DZOFilm Pictor 12–25mm zoom and a Tilta matte box, so the operator could reframe without stopping for lens changes.\n\nA SmallHD monitor kept the director and crew on the frame for every take, from the corridor walk-throughs to the close work at the desk.",
     cover: "/work/blacko-zama/bts-9772.jpg",
     heroVideo: { src: "/work/blacko-zama/clips/steadicam-walkthrough.mp4", poster: "/work/blacko-zama/clips/steadicam-walkthrough.jpg", caption: "Steadicam walk-through", duration: "0:15", width: 1280, height: 720 },
     gallery: [
