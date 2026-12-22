@@ -218,23 +218,10 @@ const mobileNavGroups: { title: string; items: NavItem[] }[] = [
     title: "Equipment",
     items: [
       { label: "All Equipment", href: "/equipment" },
-      // Work has its own "Explore" group below.
-      ...equipmentTabs
-        .filter((tab) => tab.href !== "/work")
-        .map((tab) => ({ label: tab.label, href: tab.href })),
+      // Same order as the desktop tab row: ... Packages, Work, Simulators.
+      ...equipmentTabs.map((tab) => ({ label: tab.label, href: tab.href })),
     ],
   },
-  ...(showWorkSection
-    ? [
-        {
-          title: "Explore",
-          items: [
-            { label: "Productions", href: "/work" },
-            { label: "Shot With This Gear", href: "/work" },
-          ],
-        },
-      ]
-    : []),
   {
     title: "About",
     items: [
