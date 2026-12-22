@@ -10,6 +10,7 @@ import {
   Contact,
   LoaderCircle,
   MonitorPlay,
+  Clapperboard,
   ShoppingCart,
   Search,
   X,
@@ -206,6 +207,7 @@ const equipmentTabs: EquipmentTab[] = [
       },
     ],
   },
+  ...(showWorkSection ? [{ label: "Work", href: "/work" }] : []),
   { label: "Simulators", href: "/camera-simulators" },
 ];
 
@@ -216,7 +218,10 @@ const mobileNavGroups: { title: string; items: NavItem[] }[] = [
     title: "Equipment",
     items: [
       { label: "All Equipment", href: "/equipment" },
-      ...equipmentTabs.map((tab) => ({ label: tab.label, href: tab.href })),
+      // Work has its own "Explore" group below.
+      ...equipmentTabs
+        .filter((tab) => tab.href !== "/work")
+        .map((tab) => ({ label: tab.label, href: tab.href })),
     ],
   },
   ...(showWorkSection
@@ -461,8 +466,20 @@ function Navbar() {
             </ul>
 
             <div className="flex items-center gap-1">
-              {/* On desktop Simulators is a tab in the row; on smaller
-                  screens, where the tabs live in the menu, it's an icon here. */}
+              {/* On desktop Work and Simulators are tabs in the row; on smaller
+                  screens, where the tabs live in the menu, they're icons here. */}
+              {showWorkSection ? (
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="icon"
+                  className="text-white hover:bg-white/10 hover:text-white lg:hidden"
+                >
+                  <Link href="/work" aria-label="Work: shot on OUTTA" title="Work: shot on OUTTA">
+                    <Clapperboard />
+                  </Link>
+                </Button>
+              ) : null}
               <Button
                 asChild
                 variant="ghost"
