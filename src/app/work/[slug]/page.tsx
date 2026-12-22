@@ -139,7 +139,7 @@ export default async function WorkProjectPage({ params }: WorkProjectPageProps) 
           </div>
 
           <aside className="lg:sticky lg:top-24 lg:self-start">
-            <WorkGearList items={project.equipmentUsed} />
+            <WorkGearList project={project} />
           </aside>
         </div>
       </Container>

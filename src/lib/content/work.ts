@@ -44,7 +44,12 @@ export interface WorkProject {
   gallery: WorkImage[];
   videos?: WorkVideo[];
   credits: WorkCredit[];
+  /** Gear seen in the BTS that links to a catalogue product. Grouped by the
+   * product's category on the shoot page. */
   equipmentUsed: WorkEquipmentUsed[];
+  /** Gear seen in the BTS with no matching catalogue product (or a model we
+   * couldn't confirm). Shown unlinked under "Also on set". */
+  alsoOnSet?: { category: string; name: string }[];
   quote?: { text: string; author: string };
 }
 
@@ -113,8 +118,19 @@ export const workProjects: WorkProject[] = [
     equipmentUsed: [
       { productSlug: "arri-alexa-mini", quantity: 1 },
       { productSlug: "dzofilm-vespid-prime-set-16-125mm", quantity: 1 },
-      { productSlug: "teradek-wireless-video-transmitter", quantity: 1 },
+      { productSlug: "tilta-mini-matte-box", quantity: 1 },
       { productSlug: "smallhd-dir-monitor", quantity: 1 },
+      { productSlug: "teradek-wireless-video-transmitter", quantity: 1 },
+      { productSlug: "aputure-ls-1200x", quantity: 1 },
+      { productSlug: "godox-mat-light-2x2", quantity: 1 },
+      { productSlug: "godox-mat-light-4x2", quantity: 1 },
+      { productSlug: "amaran-f22c", quantity: 1 },
+      { productSlug: "dana-dolly-slider", quantity: 1 },
+      { productSlug: "c-stand-kit", quantity: 1 },
+    ],
+    alsoOnSet: [
+      { category: "Grip", name: "Fluid head on the dolly" },
+      { category: "Lighting", name: "Tall-stand floodlights (night yard)" },
     ],
   },
   {
@@ -169,8 +185,17 @@ export const workProjects: WorkProject[] = [
     equipmentUsed: [
       { productSlug: "arri-alexa-mini", quantity: 1 },
       { productSlug: "dzofilm-vespid-prime-set-16-125mm", quantity: 1 },
-      { productSlug: "teradek-wireless-video-transmitter", quantity: 1 },
+      { productSlug: "tilta-mini-matte-box", quantity: 1 },
       { productSlug: "smallhd-dir-monitor", quantity: 1 },
+      { productSlug: "teradek-wireless-video-transmitter", quantity: 1 },
+      { productSlug: "godox-knowled-mat-light-4x4", quantity: 1 },
+    ],
+    alsoOnSet: [
+      { category: "Grip", name: "Video tripod with fluid head" },
+      { category: "Lighting", name: "LED light panel (night set)" },
+      { category: "Lighting", name: "LED tube light" },
+      { category: "Lighting Modifiers", name: "Large frame cloth (night set)" },
+      { category: "Lighting Modifiers", name: "Negative fill" },
     ],
   },
   {
@@ -237,7 +262,19 @@ export const workProjects: WorkProject[] = [
     equipmentUsed: [
       { productSlug: "arri-alexa-mini", quantity: 1 },
       { productSlug: "dzofilm-pictor-zoom-12-25mm-t2-8", quantity: 1 },
+      { productSlug: "tilta-mini-matte-box", quantity: 1 },
       { productSlug: "smallhd-dir-monitor", quantity: 1 },
+      { productSlug: "c-stand-kit", quantity: 1 },
+      { productSlug: "flags-set", quantity: 1 },
+      { productSlug: "haze-machine", quantity: 1 },
+      { productSlug: "boom-mic", quantity: 1 },
+    ],
+    alsoOnSet: [
+      { category: "Grip", name: "Steadicam rig" },
+      { category: "Lighting", name: "LED spot with parabolic softbox" },
+      { category: "Lighting", name: "LED tube light" },
+      { category: "Lighting Modifiers", name: "Large diffusion frame" },
+      { category: "Camera Accessories", name: "Wireless video transmitter" },
     ],
   },
 ];

@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 import type { WorkImage } from "@/lib/content/work";
+import { MobileSlider } from "@/components/work/mobile-slider";
 
 /**
  * Masonry grid of behind-the-scenes photos. Clicking one opens a full-screen
@@ -41,7 +42,28 @@ export function BtsGallery({ images }: { images: WorkImage[] }) {
 
   return (
     <>
-      <div className="columns-1 gap-3 sm:columns-2 lg:columns-3 [&>*]:mb-3">
+      {/* Phones: one photo at a time, swipeable. */}
+      <MobileSlider label="Behind-the-scenes photos">
+        {images.map((img, i) => (
+          <button
+            key={`m-${img.src}-${i}`}
+            type="button"
+            onClick={() => setOpen(i)}
+            className="relative block aspect-[4/5] w-full overflow-hidden rounded-xl bg-muted"
+            aria-label={`View photo: ${img.alt}`}
+          >
+            <Image src={img.src} alt={img.alt} fill sizes="100vw" className="object-cover" />
+            {img.caption ? (
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-10 text-left text-sm font-medium text-white">
+                {img.caption}
+              </span>
+            ) : null}
+          </button>
+        ))}
+      </MobileSlider>
+
+      {/* sm and up: masonry grid. */}
+      <div className="hidden gap-3 sm:block sm:columns-2 lg:columns-3 [&>*]:mb-3">
         {images.map((img, i) => {
           // Real photos carry their own size; placeholders alternate shapes.
           const tall = img.width && img.height ? img.height > img.width : i % 3 === 1;

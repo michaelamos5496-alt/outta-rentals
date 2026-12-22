@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 
 import type { WorkVideo } from "@/lib/content/work";
+import { MobileSlider } from "@/components/work/mobile-slider";
 
 /**
  * BTS video clips. Tiles show a poster and only load the video when hovered
@@ -40,7 +41,15 @@ export function BtsClips({ clips }: { clips: WorkVideo[] }) {
 
   return (
     <>
-      <div className="columns-1 gap-3 sm:columns-2 lg:columns-3 [&>*]:mb-3">
+      {/* Phones: one clip at a time, swipeable; tap to play. */}
+      <MobileSlider label="Behind-the-scenes clips">
+        {clips.map((clip, i) => (
+          <ClipTile key={`m-${clip.src}`} clip={clip} onOpen={() => setOpen(i)} fixedAspect />
+        ))}
+      </MobileSlider>
+
+      {/* sm and up: masonry grid. */}
+      <div className="hidden gap-3 sm:block sm:columns-2 lg:columns-3 [&>*]:mb-3">
         {clips.map((clip, i) => (
           <ClipTile key={clip.src} clip={clip} onOpen={() => setOpen(i)} />
         ))}
@@ -108,7 +117,16 @@ export function BtsClips({ clips }: { clips: WorkVideo[] }) {
   );
 }
 
-function ClipTile({ clip, onOpen }: { clip: WorkVideo; onOpen: () => void }) {
+function ClipTile({
+  clip,
+  onOpen,
+  fixedAspect = false,
+}: {
+  clip: WorkVideo;
+  onOpen: () => void;
+  /** Same 4:5 frame for every clip (mobile slider) instead of its own shape. */
+  fixedAspect?: boolean;
+}) {
   const [preview, setPreview] = React.useState(false);
   return (
     <button
@@ -119,7 +137,7 @@ function ClipTile({ clip, onOpen }: { clip: WorkVideo; onOpen: () => void }) {
       onFocus={() => setPreview(true)}
       onBlur={() => setPreview(false)}
       className="group relative block w-full break-inside-avoid overflow-hidden rounded-xl bg-muted focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
-      style={{ aspectRatio: `${clip.width} / ${clip.height}` }}
+      style={{ aspectRatio: fixedAspect ? "4 / 5" : `${clip.width} / ${clip.height}` }}
       aria-label={`Play clip: ${clip.caption}`}
     >
       <Image
