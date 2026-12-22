@@ -67,6 +67,7 @@ export const workProjects: WorkProject[] = [
     story:
       "Jolie moved through four very different looks: a bright poolside house, a pastel living room shot on a dolly track, a prison cell block, and a night-time yard with the full cast in orange jumpsuits.\n\nThe ARRI Alexa Mini stayed on DZOFilm cine primes throughout, with a Teradek Bolt 500 sending a clean feed to SmallHD monitors so the director could watch every take from video village, even out in the yard at night.",
     cover: "/work/blacko-jolie/bts-9396.jpg",
+    heroVideo: { src: "/work/blacko-jolie/clips/night-dolly.mp4", poster: "/work/blacko-jolie/clips/night-dolly.jpg", caption: "Alexa Mini on the dolly in the yard", duration: "0:10", width: 1280, height: 720 },
     gallery: [
       { src: "/work/blacko-jolie/bts-9232.jpg", alt: "Pool and garden at the house location", caption: "The house", width: 2000, height: 1125 },
       { src: "/work/blacko-jolie/bts-9216.jpg", alt: "Monitor set up by the window", caption: "Monitor by the window", width: 1125, height: 2000 },
@@ -93,6 +94,20 @@ export const workProjects: WorkProject[] = [
       { src: "/work/blacko-jolie/bts-9422.jpg", alt: "Cast and crew on the dolly shot", caption: "The dolly shot", width: 2000, height: 1125 },
       { src: "/work/blacko-jolie/bts-9425.jpg", alt: "Pulling focus on the DZOFilm 50mm", caption: "Pulling focus on the 50mm", width: 2000, height: 1125 },
       { src: "/work/blacko-jolie/bts-9414.jpg", alt: "Crew at video village", caption: "Video village", width: 2000, height: 1125 },
+    ],
+    videos: [
+      { src: "/work/blacko-jolie/clips/poolside-monitor.mp4", poster: "/work/blacko-jolie/clips/poolside-monitor.jpg", caption: "Poolside on the monitor", duration: "0:11", width: 1280, height: 720 },
+      { src: "/work/blacko-jolie/clips/crew-at-the-monitor.mp4", poster: "/work/blacko-jolie/clips/crew-at-the-monitor.jpg", caption: "Lights and video village", duration: "0:15", width: 1280, height: 720 },
+      { src: "/work/blacko-jolie/clips/lighting-the-living-room.mp4", poster: "/work/blacko-jolie/clips/lighting-the-living-room.jpg", caption: "Setting up the living room", duration: "0:15", width: 1280, height: 720 },
+      { src: "/work/blacko-jolie/clips/building-the-alexa.mp4", poster: "/work/blacko-jolie/clips/building-the-alexa.jpg", caption: "Building the Alexa Mini", duration: "0:15", width: 1280, height: 720 },
+      { src: "/work/blacko-jolie/clips/dolly-move.mp4", poster: "/work/blacko-jolie/clips/dolly-move.jpg", caption: "The dolly move", duration: "0:15", width: 720, height: 1280 },
+      { src: "/work/blacko-jolie/clips/operator-and-artist.mp4", poster: "/work/blacko-jolie/clips/operator-and-artist.jpg", caption: "Operator and artist", duration: "0:15", width: 1280, height: 720 },
+      { src: "/work/blacko-jolie/clips/monitor-close-up.mp4", poster: "/work/blacko-jolie/clips/monitor-close-up.jpg", caption: "Close-up on the monitor", duration: "0:12", width: 1280, height: 720 },
+      { src: "/work/blacko-jolie/clips/operator-in-the-cell.mp4", poster: "/work/blacko-jolie/clips/operator-in-the-cell.jpg", caption: "Operator in the cell", duration: "0:14", width: 1280, height: 720 },
+      { src: "/work/blacko-jolie/clips/top-bunk.mp4", poster: "/work/blacko-jolie/clips/top-bunk.jpg", caption: "The top bunk", duration: "0:13", width: 720, height: 1280 },
+      { src: "/work/blacko-jolie/clips/cell-block-crew.mp4", poster: "/work/blacko-jolie/clips/cell-block-crew.jpg", caption: "Crew on the cell block", duration: "0:13", width: 1280, height: 720 },
+      { src: "/work/blacko-jolie/clips/yard-on-the-monitor.mp4", poster: "/work/blacko-jolie/clips/yard-on-the-monitor.jpg", caption: "The yard on the monitor", duration: "0:15", width: 1280, height: 720 },
+      { src: "/work/blacko-jolie/clips/night-yard.mp4", poster: "/work/blacko-jolie/clips/night-yard.jpg", caption: "The yard at night", duration: "0:15", width: 1280, height: 720 },
     ],
     credits: [],
     equipmentUsed: [
