@@ -44,12 +44,12 @@ function EnvelopeAndLetter({ onClose }: { onClose: () => void }) {
             ref={letterRef}
             tabIndex={-1}
             inert={!opened}
-            className="rounded-t-lg bg-[#fffdf7] px-5 pt-7 pb-[22%] text-[#1c1c1c] outline-none sm:px-8 sm:pt-9"
+            className="rounded-t-lg bg-[#fffdf7] px-4 pt-5 pb-[21%] text-[#1c1c1c] outline-none sm:px-8 sm:pt-9 sm:pb-[22%]"
           >
-            <h2 className="pr-6 text-2xl leading-tight font-semibold text-balance text-[#b3202a]">
+            <h2 className="pr-4 text-lg sm:pr-6 sm:text-2xl leading-tight font-semibold text-balance text-[#b3202a]">
               Merry Christmas &amp; a Happy New Year
             </h2>
-            <div className="mt-4 flex flex-col gap-3 text-[0.95rem] leading-relaxed">
+            <div className="mt-3 flex flex-col gap-2 text-[12px] leading-normal sm:mt-4 sm:gap-3 sm:text-[0.95rem] sm:leading-relaxed">
               <p>
                 Thank you for trusting us with your shoots, your stories and your big ideas this
                 year. It means a lot to be part of what you create.
@@ -60,11 +60,11 @@ function EnvelopeAndLetter({ onClose }: { onClose: () => void }) {
               </p>
               <p className="font-medium">With love, all of us at OUTTA RENTALS</p>
             </div>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <Button type="button" className="h-11 px-5" onClick={onClose}>
+            <div className="mt-4 flex gap-1 sm:mt-5 sm:gap-2">
+              <Button type="button" className="h-10 px-3 text-[12px] sm:h-11 sm:px-5 sm:text-sm" onClick={onClose}>
                 Merry Christmas!
               </Button>
-              <Button asChild variant="ghost" className="h-11 px-4">
+              <Button asChild variant="ghost" className="h-10 px-2 text-[12px] sm:h-11 sm:px-4 sm:text-sm">
                 <Link href="/contact" onClick={onClose}>
                   Contact us
                 </Link>
@@ -164,7 +164,7 @@ function ChristmasEnvelope({
       <DialogContent
         showCloseButton={false}
         data-lenis-prevent
-        className="block max-w-[min(calc(100%-2rem),30rem)] bg-transparent p-0 ring-0 sm:max-w-[30rem] [@media(max-height:620px)]:max-h-dvh [@media(max-height:620px)]:overflow-y-auto [@media(max-height:620px)]:px-2 [@media(max-height:620px)]:py-4"
+        className="block max-w-[min(calc(100%-3rem),270px)] bg-transparent p-0 ring-0 sm:max-w-[30rem] [@media(max-height:620px)]:max-h-dvh [@media(max-height:620px)]:overflow-y-auto [@media(max-height:620px)]:px-2 [@media(max-height:620px)]:py-4"
       >
         <DialogTitle className="sr-only">A Christmas message from {siteConfig.name}</DialogTitle>
         <DialogDescription className="sr-only">
