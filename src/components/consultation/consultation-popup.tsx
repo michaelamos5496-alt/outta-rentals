@@ -10,20 +10,18 @@ import { ConsultationRequestForm } from "@/components/consultation/consultation-
 
 const AUTO_OPEN_DELAY_MS = 5000;
 const SEEN_KEY = "outta-consultation-seen";
-// Separate key, so having seen the consultation form doesn't hide the greeting.
-const CHRISTMAS_SEEN_KEY = "outta-christmas-wish-seen";
 
-function hasSeenThisSession(key: string): boolean {
+function hasSeenThisSession(): boolean {
   try {
-    return window.sessionStorage.getItem(key) === "1";
+    return window.sessionStorage.getItem(SEEN_KEY) === "1";
   } catch {
     return false;
   }
 }
 
-function markSeenThisSession(key: string) {
+function markSeenThisSession() {
   try {
-    window.sessionStorage.setItem(key, "1");
+    window.sessionStorage.setItem(SEEN_KEY, "1");
   } catch {
     // Storage unavailable (private mode) — the popup may auto-open again next load.
   }
@@ -49,7 +47,7 @@ function isTyping(): boolean {
  * labeled pill on the opposite corner from the nav FAB.
  *
  * During the Christmas season (1 Dec → 6 Jan, same rule as the snowfall) it
- * shows a Christmas envelope instead; the consultation form returns by itself.
+ * shows a Christmas envelope instead, on every page load; the consultation form returns by itself.
  */
 function ConsultationPopup() {
   const christmas = useChristmasSeason();
@@ -59,9 +57,13 @@ function ConsultationPopup() {
   React.useEffect(() => {
     const timer = setTimeout(() => {
       setShown(true);
-      const seenKey = isChristmasSeason() ? CHRISTMAS_SEEN_KEY : SEEN_KEY;
-      if (hasSeenThisSession(seenKey) || isTyping()) return;
-      markSeenThisSession(seenKey);
+      if (isTyping()) return;
+      // The Christmas envelope greets on every page load; the consultation
+      // form only once per session.
+      if (!isChristmasSeason()) {
+        if (hasSeenThisSession()) return;
+        markSeenThisSession();
+      }
       setOpen(true);
     }, AUTO_OPEN_DELAY_MS);
     return () => clearTimeout(timer);
