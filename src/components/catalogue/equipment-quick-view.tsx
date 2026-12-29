@@ -16,6 +16,7 @@ import { ProductGallery } from "@/components/catalogue/product-gallery";
 import { CameraSimulatorCard } from "@/components/catalogue/camera-simulator";
 import { useQuickView } from "@/components/catalogue/quick-view-provider";
 import { useKit } from "@/components/kit/kit-provider";
+import { QuantityPicker, useProductQuantity } from "@/components/kit/quantity-picker";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { formatPrice } from "@/lib/currency";
@@ -56,7 +57,6 @@ function QuickViewBody({ productSlug }: { productSlug: string }) {
   const product = current!;
   const {
     addItem,
-    items,
     openDrawer,
     rentalDays,
     dateError,
@@ -69,14 +69,13 @@ function QuickViewBody({ productSlug }: { productSlug: string }) {
     setStartTime,
     setEndTime,
   } = useKit();
-  const [quantity, setQuantity] = React.useState(1);
+  const { quantity, setQuantity, inCart, locked } = useProductQuantity(productSlug);
   // Chosen add-ons: slug -> quantity.
   const [picked, setPicked] = React.useState<Record<string, number>>({});
   const addOns = useAddOns(productSlug, startDate, endDate);
 
   const brand = getBrandBySlug(product.brandSlug)?.name ?? product.brandSlug;
   const isAvailable = product.availability === "available";
-  const inCart = items.some((i) => i.productSlug === productSlug);
   const datesValid = !dateError && rentalDays !== null;
   const timeError = !isWithinOpeningHours(startTime) || !isWithinOpeningHours(endTime)
     ? `We're open ${formatTime(OPENING_TIME)} – ${formatTime(CLOSING_TIME)} daily.`
@@ -170,27 +169,11 @@ function QuickViewBody({ productSlug }: { productSlug: string }) {
 
         <div className="flex items-center justify-between gap-3">
           <p className="text-label">Quantity</p>
-          <div className="flex items-center gap-1 rounded-lg border border-input">
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label="Decrease quantity"
-              disabled={quantity <= 1 || inCart}
-              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-            >
-              <Minus />
-            </Button>
-            <span className="w-6 text-center text-sm tabular-nums">{quantity}</span>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label="Increase quantity"
-              disabled={inCart}
-              onClick={() => setQuantity((q) => q + 1)}
-            >
-              <Plus />
-            </Button>
-          </div>
+          <QuantityPicker
+            quantity={quantity}
+            onChange={setQuantity}
+            disabled={locked || (!inCart && !isAvailable)}
+          />
         </div>
 
         <Divider className="my-5" />

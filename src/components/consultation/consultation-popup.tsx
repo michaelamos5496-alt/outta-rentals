@@ -83,7 +83,7 @@ function ConsultationPopup() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label={christmas ? "Open our Christmas message" : "Request a consultation"}
-          className="fixed right-4 bottom-24 z-40 flex size-14 items-center justify-center rounded-full bg-brand text-brand-foreground shadow-xl transition-transform hover:scale-105 lg:left-6 lg:right-auto lg:bottom-6 lg:size-auto lg:justify-start lg:gap-2 lg:border lg:border-white/40 lg:bg-white/35 lg:py-3 lg:pr-4 lg:pl-3 lg:text-foreground lg:shadow-[0_8px_32px_-4px_rgba(0,0,0,0.25)] lg:backdrop-blur-xl lg:backdrop-saturate-150"
+          className="fixed right-4 bottom-28 z-40 flex size-14 items-center justify-center rounded-full bg-brand text-brand-foreground shadow-xl transition-transform hover:scale-105 lg:left-6 lg:right-auto lg:bottom-6 lg:size-auto lg:justify-start lg:gap-2 lg:border lg:border-white/40 lg:bg-white/35 lg:py-3 lg:pr-4 lg:pl-3 lg:text-foreground lg:shadow-[0_8px_32px_-4px_rgba(0,0,0,0.25)] lg:backdrop-blur-xl lg:backdrop-saturate-150"
         >
           <Icon
             className="size-5 shrink-0 text-brand-foreground lg:text-brand"
