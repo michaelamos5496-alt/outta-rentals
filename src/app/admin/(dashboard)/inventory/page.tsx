@@ -9,7 +9,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { InventoryStatusSelect } from "@/components/admin/inventory-status-select";
-import { UnitsOwnedInput } from "@/components/admin/units-owned-input";
 import { listProductStock } from "@/lib/admin/quotes";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -33,7 +32,7 @@ export default async function AdminInventoryPage() {
       <h1 className="text-h2">Inventory</h1>
       <p className="text-small mt-1">
         Status shows on the live site straight away — e.g. set a broken item to Maintenance.
-        Units owned decide how many can be booked for the same dates.
+        Equipment has no stock limit, so it can be booked any number of times for the same dates.
         {stockSaved ? "" : " Connect Supabase to save changes."}
       </p>
 
@@ -53,7 +52,6 @@ export default async function AdminInventoryPage() {
               <TableHead>Name</TableHead>
               <TableHead>Brand</TableHead>
               <TableHead>Category</TableHead>
-              <TableHead>Units owned</TableHead>
               <TableHead>Status</TableHead>
             </TableRow>
           </TableHeader>
@@ -64,13 +62,6 @@ export default async function AdminInventoryPage() {
                 <TableCell>{getBrandBySlug(product.brandSlug)?.name ?? product.brandSlug}</TableCell>
                 <TableCell>
                   {getCategoryBySlug(product.categorySlug)?.name ?? product.categorySlug}
-                </TableCell>
-                <TableCell>
-                  <UnitsOwnedInput
-                    slug={product.slug}
-                    value={stock.get(product.slug)?.units ?? 1}
-                    disabled={!stockSaved}
-                  />
                 </TableCell>
                 <TableCell>
                   <InventoryStatusSelect

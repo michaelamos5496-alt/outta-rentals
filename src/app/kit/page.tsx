@@ -122,13 +122,9 @@ export default function KitPage() {
                       <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
                       <span>
                         <span className="font-medium">{result.productName}</span>{" "}
-                        {result.reason === "out_of_service"
-                          ? "— currently out of service."
-                          : result.availableQuantity
-                            ? `— only ${result.availableQuantity} available for these dates.`
-                            : "— already booked for these dates."}{" "}
+                        — currently out of service.{" "}
                         <span className="text-muted-foreground">
-                          Remove it or choose different dates to check out.
+                          Remove it to check out.
                         </span>
                       </span>
                     </p>

@@ -22,7 +22,6 @@ import {
   markReturned,
   undoTimelineStep,
   setProductStatus,
-  setProductUnits,
   updateQuoteDates,
   updateQuoteStatus,
   type StatusUpdateResult,
@@ -203,18 +202,6 @@ export async function setProductStatusAction(slug: string, status: ProductAvaila
   const ok = await setProductStatus(slug, status);
   revalidatePath("/admin/inventory");
   revalidateStorefront();
-  return ok;
-}
-
-export async function setProductUnitsAction(slug: string, units: number) {
-  await requireAdmin();
-  if (typeof slug !== "string" || !Number.isInteger(units) || units < 0 || units > 999) {
-    return false;
-  }
-  const ok = await setProductUnits(slug, units);
-  revalidatePath("/admin/inventory");
-  // Units owned decide which days count as fully booked on product pages.
-  revalidatePath("/equipment", "layout");
   return ok;
 }
 

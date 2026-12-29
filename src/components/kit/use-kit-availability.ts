@@ -6,16 +6,16 @@ import { useKit } from "@/components/kit/kit-provider";
 import { checkKitAvailability, type KitAvailabilityResult } from "@/lib/catalogue/actions";
 
 // Shared across components so the kit page and its Send Kit button make one
-// request per kit/date combination, not one each.
+// request per kit, not one each.
 const cache = new Map<string, Promise<KitAvailabilityResult[]>>();
 
 /**
- * Availability of every kit item for the chosen dates, re-checked
- * automatically (debounced) whenever the kit or dates change. Empty while
+ * Whether every kit item is in service, re-checked automatically
+ * (debounced) whenever the kit changes. Empty while
  * dates are invalid or the kit is empty.
  */
 export function useKitAvailability() {
-  const { items, startDate, endDate, dateError } = useKit();
+  const { items, dateError } = useKit();
   // Results are stored with the request they answer, so stale results are
   // never shown for a changed kit — no need to reset state in the effect.
   const [answer, setAnswer] = React.useState<{ key: string; results: KitAvailabilityResult[] }>();
@@ -23,12 +23,10 @@ export function useKitAvailability() {
   const request = React.useMemo(() => {
     if (dateError || items.length === 0) return null;
     return {
-      key: JSON.stringify([items, startDate, endDate]),
+      key: JSON.stringify(items),
       items: items.map((i) => ({ productSlug: i.productSlug, quantity: i.quantity })),
-      startDate,
-      endDate,
     };
-  }, [items, startDate, endDate, dateError]);
+  }, [items, dateError]);
 
   React.useEffect(() => {
     if (!request) return;
@@ -36,7 +34,7 @@ export function useKitAvailability() {
     const timer = setTimeout(() => {
       let pending = cache.get(request.key);
       if (!pending) {
-        pending = checkKitAvailability(request.items, request.startDate, request.endDate);
+        pending = checkKitAvailability(request.items);
         cache.set(request.key, pending);
         pending.catch(() => cache.delete(request.key));
       }

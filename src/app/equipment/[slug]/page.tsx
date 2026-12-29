@@ -13,10 +13,8 @@ import {
   availabilityVariant,
   type DemoProductSpec,
 } from "@/lib/catalogue";
-import { fetchProductBySlug, getBookedRanges } from "@/lib/catalogue/db";
-import { todayIso } from "@/lib/kit/rental";
+import { fetchProductBySlug } from "@/lib/catalogue/db";
 import { formatPrice } from "@/lib/currency";
-import { BookedDates } from "@/components/catalogue/booked-dates";
 import { getRecommendedForShoot } from "@/lib/packages";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo";
 import { workProjects } from "@/lib/content/work";
@@ -72,7 +70,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const product = await fetchProductBySlug(slug);
 
   if (!product) notFound();
-  const bookedRanges = await getBookedRanges(product.slug, todayIso());
 
   const brand = getBrandBySlug(product.brandSlug);
   const category = getCategoryBySlug(product.categorySlug);
@@ -186,8 +183,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <span className="font-sans text-base font-normal text-muted-foreground"> / day</span>
               </p>
             ) : null}
-
-            <BookedDates ranges={bookedRanges} />
 
             <div className="mt-6 hidden lg:block">
               <ProductActions

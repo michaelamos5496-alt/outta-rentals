@@ -103,6 +103,9 @@ export interface BookingConflict {
   available: number;
 }
 
+/** Stands in for "unlimited" in `product_stock.units` (an int column). */
+const NO_STOCK_LIMIT = 1_000_000;
+
 export type StatusUpdateResult =
   | { ok: true }
   | { ok: false; error: "no_dates" | "not_found" | "invalid_status" | "failed" }
@@ -110,8 +113,10 @@ export type StatusUpdateResult =
 
 /**
  * Changes an order's status. In Supabase this runs `set_quote_status()`,
- * which books the order's equipment for its dates on "confirmed" (refusing
- * if that would double-book) and frees them on any other status.
+ * which books the order's equipment for its dates on "confirmed" and frees
+ * them on any other status. Equipment has no stock limit, but that function
+ * refuses once `product_stock.units` run out (default 1), so the order's
+ * items are first given a units value no booking can reach.
  */
 export async function updateQuoteStatus(
   id: string,
@@ -120,6 +125,21 @@ export async function updateQuoteStatus(
   const supabase = getSupabaseServerClient();
   if (!supabase) {
     return memory.updateQuoteStatus(id, status) ? { ok: true } : { ok: false, error: "not_found" };
+  }
+
+  if (status === "confirmed") {
+    const quote = await getQuoteById(id);
+    const slugs = [...new Set((quote?.kit ?? []).map((line) => line.productSlug))].filter(Boolean);
+    if (slugs.length > 0) {
+      // Only `units` is written, so a saved status (maintenance etc.) is kept.
+      const { error: stockError } = await supabase
+        .from("product_stock")
+        .upsert(slugs.map((slug) => ({ product_slug: slug, units: NO_STOCK_LIMIT })));
+      if (stockError) {
+        console.error("[admin/quotes] Lifting stock limit failed:", stockError.message);
+        return { ok: false, error: "failed" };
+      }
+    }
   }
 
   const { data, error } = await supabase.rpc("set_quote_status", {
@@ -355,21 +375,20 @@ export async function getCustomerByKey(key: string): Promise<AdminCustomerSummar
 // ------------------------------------------------------------------- Stock
 
 export interface ProductStockRow {
-  units: number;
   /** Saved status, or null to use the catalogue default. */
   status: ProductAvailability | null;
 }
 
-/** Saved stock per product slug (products without a row: 1 unit, default status). */
+/** Saved stock per product slug (products without a row: default status). */
 export async function listProductStock(): Promise<Map<string, ProductStockRow>> {
   const supabase = getSupabaseServerClient();
   if (!supabase) return new Map();
-  const { data, error } = await supabase.from("product_stock").select("product_slug, units, status");
+  const { data, error } = await supabase.from("product_stock").select("product_slug, status");
   if (error) throw new Error(`Couldn't load stock: ${error.message}`);
   return new Map(
     (data ?? []).map((row) => [
       row.product_slug as string,
-      { units: row.units as number, status: (row.status as ProductAvailability | null) ?? null },
+      { status: (row.status as ProductAvailability | null) ?? null },
     ])
   );
 }
@@ -377,7 +396,7 @@ export async function listProductStock(): Promise<Map<string, ProductStockRow>> 
 export async function setProductStatus(slug: string, status: ProductAvailability): Promise<boolean> {
   const supabase = getSupabaseServerClient();
   if (!supabase) return false;
-  // Upsert only the status so an existing units-owned value is kept.
+  // Keeps the existing units value; only the status changes.
   const { data: existing } = await supabase
     .from("product_stock")
     .select("units")
@@ -385,34 +404,12 @@ export async function setProductStatus(slug: string, status: ProductAvailability
     .maybeSingle();
   const { error } = await supabase.from("product_stock").upsert({
     product_slug: slug,
-    units: existing?.units ?? 1,
+    units: existing?.units ?? NO_STOCK_LIMIT,
     status,
     updated_at: new Date().toISOString(),
   });
   if (error) {
     console.error("[admin/quotes] Status update failed:", error.message);
-    return false;
-  }
-  return true;
-}
-
-export async function setProductUnits(slug: string, units: number): Promise<boolean> {
-  const supabase = getSupabaseServerClient();
-  if (!supabase) return false;
-  // Update if the row exists (keeping its status); otherwise insert.
-  const { data: updated, error: updateError } = await supabase
-    .from("product_stock")
-    .update({ units, updated_at: new Date().toISOString() })
-    .eq("product_slug", slug)
-    .select("product_slug");
-  if (updateError) {
-    console.error("[admin/quotes] Stock update failed:", updateError.message);
-    return false;
-  }
-  if (updated && updated.length > 0) return true;
-  const { error } = await supabase.from("product_stock").insert({ product_slug: slug, units });
-  if (error) {
-    console.error("[admin/quotes] Stock update failed:", error.message);
     return false;
   }
   return true;

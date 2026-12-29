@@ -1,7 +1,7 @@
 /**
  * Mirrors the `product_status` enum in `src/lib/supabase/schema.sql`. This
- * is the product's current operational status, distinct from date-specific
- * availability (see `getAvailableUnits` in `src/lib/catalogue/db.ts`).
+ * is the product's current operational status — the only thing that makes an
+ * item unavailable, since equipment has no stock limit.
  */
 export type ProductAvailability =
   | "available"

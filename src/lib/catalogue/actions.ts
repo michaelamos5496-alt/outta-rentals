@@ -1,8 +1,7 @@
 "use server";
 
 import { LIGHT_RIGGING, NOT_A_MODIFIER } from "./similarity";
-import { validateDateRange } from "@/lib/kit/rental";
-import { fetchAllProducts, fetchProductBySlug, getAvailableUnits } from "./db";
+import { fetchAllProducts, fetchProductBySlug } from "./db";
 import { getBrandBySlug, getCategoryBySlug } from "./index";
 import type { ProductAvailability } from "./types";
 
@@ -15,29 +14,21 @@ export interface KitAvailabilityResult {
   productSlug: string;
   productName: string;
   available: boolean;
-  availableQuantity: number | null;
-  /** Why it isn't available: out of service (maintenance etc.) or booked by a confirmed order. */
-  reason: "out_of_service" | "booked" | null;
-  source: "database" | "status-only";
 }
 
 const MAX_AVAILABILITY_ITEMS = 100;
 
 /**
- * Checks every kit line against the requested rental dates — flags items
- * that are out of service or already booked by a confirmed order (see
- * `getAvailableUnits()` in `src/lib/catalogue/db.ts`). Used by `/kit`.
+ * Flags kit items that are out of service (maintenance, coming soon etc.).
+ * Equipment has no stock limit, so quantity, dates and other orders never
+ * make an item unavailable. Used by `/kit`.
  */
 export async function checkKitAvailability(
-  items: KitAvailabilityCheckItem[],
-  startDate: string,
-  endDate: string
+  items: KitAvailabilityCheckItem[]
 ): Promise<KitAvailabilityResult[]> {
   const results: KitAvailabilityResult[] = [];
   // Public server action — never trust the payload shape or size.
-  if (!Array.isArray(items) || typeof startDate !== "string" || typeof endDate !== "string") {
-    return results;
-  }
+  if (!Array.isArray(items)) return results;
   const safeItems = items
     .filter(
       (item) =>
@@ -48,28 +39,13 @@ export async function checkKitAvailability(
     )
     .slice(0, MAX_AVAILABILITY_ITEMS);
 
-  const datesValid = validateDateRange(startDate, endDate).valid;
-  const freeUnits = datesValid
-    ? await getAvailableUnits([...new Set(safeItems.map((i) => i.productSlug))], startDate, endDate)
-    : null;
-
   for (const item of safeItems) {
     const product = await fetchProductBySlug(item.productSlug);
     if (!product) continue;
-    const inService = product.availability === "available";
-    const free = freeUnits?.get(product.slug);
-
     results.push({
       productSlug: product.slug,
       productName: product.name,
-      available: inService && (free === undefined || free >= item.quantity),
-      availableQuantity: inService ? (free ?? null) : 0,
-      reason: !inService
-        ? "out_of_service"
-        : free !== undefined && free < item.quantity
-          ? "booked"
-          : null,
-      source: freeUnits ? "database" : "status-only",
+      available: product.availability === "available",
     });
   }
 
