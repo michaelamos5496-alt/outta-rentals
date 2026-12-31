@@ -8,6 +8,7 @@ export const revalidate = 86400; // daily safety net — admin edits refresh it 
 export const metadata: Metadata = {
   title: "Camera Accessories",
   description: "Wireless focus, video transmitters and on-set camera support.",
+  alternates: { canonical: "/equipment/camera-accessories" },
 };
 
 export default async function CameraAccessoriesPage() {

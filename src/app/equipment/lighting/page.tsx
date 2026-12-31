@@ -8,6 +8,7 @@ export const revalidate = 86400; // daily safety net — admin edits refresh it 
 export const metadata: Metadata = {
   title: "Lighting",
   description: "LED, HMI and tungsten fixtures for any setup.",
+  alternates: { canonical: "/equipment/lighting" },
 };
 
 export default async function LightingPage() {

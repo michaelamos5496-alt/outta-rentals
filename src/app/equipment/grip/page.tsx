@@ -8,6 +8,7 @@ export const revalidate = 86400; // daily safety net — admin edits refresh it 
 export const metadata: Metadata = {
   title: "Grip",
   description: "Tripods, gimbals, jibs, sliders, stands and camera support.",
+  alternates: { canonical: "/equipment/grip" },
 };
 
 export default async function GripPage() {

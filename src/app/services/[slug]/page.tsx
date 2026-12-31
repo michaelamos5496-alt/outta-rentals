@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   return {
     title: page?.name ?? "Service",
     description: page?.intro,
+    ...(page && { alternates: { canonical: `/services/${slug}` } }),
   };
 }
 

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Equipment",
   description:
     "Browse the full OUTTA RENTALS catalogue — cameras, lenses, lighting, grip, audio, monitors, filters and matte boxes for professional productions.",
+  alternates: { canonical: "/equipment" },
 };
 
 export default async function EquipmentPage() {

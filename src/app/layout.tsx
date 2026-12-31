@@ -36,7 +36,6 @@ export const metadata: Metadata = {
     "lighting rental Accra",
     "video equipment rental Ghana",
   ],
-  alternates: { canonical: "/" },
   icons: {
     // /favicon.ico is picked up automatically from src/app/favicon.ico.
     icon: [{ url: "/brand/outta-favicon.png", type: "image/png", sizes: "512x512" }],
@@ -79,7 +78,7 @@ const organizationJsonLd = {
     "Cine lens rental",
     "Lighting rental",
     "Grip rental",
-    "Audio equipment rental",
+    "Film audio rental (wireless mics, boom, recorders)",
   ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
   sameAs: [siteConfig.instagramUrl],
 };

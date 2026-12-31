@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: WorkProjectPageProps): Promis
   return {
     title: project ? `${project.title} (${project.client}): Behind the Scenes` : "Project Not Found",
     description: project?.summary,
+    ...(project && { alternates: { canonical: `/work/${project.slug}` } }),
     openGraph: project ? { images: [project.cover] } : undefined,
   };
 }

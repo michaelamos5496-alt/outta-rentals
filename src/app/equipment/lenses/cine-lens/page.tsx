@@ -9,6 +9,7 @@ export const revalidate = 86400; // daily safety net — admin edits refresh it 
 export const metadata: Metadata = {
   title: "Cine Lens",
   description: "Cinema primes and zooms with geared, cine-style barrels for smooth focus pulls.",
+  alternates: { canonical: "/equipment/lenses/cine-lens" },
 };
 
 export default async function CineLensPage() {

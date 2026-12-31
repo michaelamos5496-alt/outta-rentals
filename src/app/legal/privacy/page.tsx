@@ -6,6 +6,7 @@ import { privacyPolicy } from "@/lib/content/legal";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How OUTTA RENTALS collects, uses and protects your information.",
+  alternates: { canonical: "/legal/privacy" },
 };
 
 export default function PrivacyPage() {

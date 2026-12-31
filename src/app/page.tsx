@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { Hero } from "@/components/sections/hero";
 import { loadLiveCatalogue } from "@/lib/catalogue/live-server";
 import { toChooserData } from "@/lib/packages/chooser";
@@ -42,6 +44,12 @@ const HERO_SLUGS = [
   "sigma-18-35mm",
   "heavy-duty-tripod",
 ];
+
+// Set here, not in the root layout: a layout canonical is inherited by every
+// page without its own, which tells Google they are all copies of the homepage.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function Home() {
   const products = await fetchAllProducts();

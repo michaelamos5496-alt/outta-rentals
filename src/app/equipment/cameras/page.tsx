@@ -8,6 +8,7 @@ export const revalidate = 86400; // daily safety net — admin edits refresh it 
 export const metadata: Metadata = {
   title: "Cameras",
   description: "Cinema and mirrorless camera bodies for every production scale.",
+  alternates: { canonical: "/equipment/cameras" },
 };
 
 export default async function CamerasPage() {

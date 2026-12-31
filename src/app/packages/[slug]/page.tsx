@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: PackagePageProps): Promise<Me
   return {
     title: pkg ? `${pkg.name} Package` : "Package Not Found",
     description: pkg?.description,
+    ...(pkg && { alternates: { canonical: `/packages/${pkg.slug}` } }),
   };
 }
 

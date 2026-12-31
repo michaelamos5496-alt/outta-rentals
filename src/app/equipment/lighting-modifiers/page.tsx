@@ -8,6 +8,7 @@ export const revalidate = 86400; // daily safety net — admin edits refresh it 
 export const metadata: Metadata = {
   title: "Lighting Modifiers",
   description: "Bounce, diffusion, flags and grip for lighting.",
+  alternates: { canonical: "/equipment/lighting-modifiers" },
 };
 
 export default async function LightingModifiersPage() {

@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Production Packages",
   description:
     "Preset equipment packages for commercial and documentary shoots — customizable before you add them to your kit.",
+  alternates: { canonical: "/packages" },
 };
 
 export default async function PackagesPage() {

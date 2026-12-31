@@ -7,7 +7,8 @@ export const revalidate = 86400; // daily safety net — admin edits refresh it 
 
 export const metadata: Metadata = {
   title: "Audio",
-  description: "Wireless mics, boom and field recording gear.",
+  description: "Wireless mics, boom and field recorders for film and video shoots in Accra.",
+  alternates: { canonical: "/equipment/audio" },
 };
 
 export default async function AudioPage() {

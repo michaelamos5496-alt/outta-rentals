@@ -9,6 +9,7 @@ export const revalidate = 86400; // daily safety net — admin edits refresh it 
 export const metadata: Metadata = {
   title: "Photo Lens",
   description: "Stills-style lenses that are compact and fast, used for run-and-gun and gimbal work.",
+  alternates: { canonical: "/equipment/lenses/photo-lens" },
 };
 
 export default async function PhotoLensPage() {

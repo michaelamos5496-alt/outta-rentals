@@ -8,6 +8,7 @@ export const revalidate = 86400; // daily safety net — admin edits refresh it 
 export const metadata: Metadata = {
   title: "Filters",
   description: "ND, diffusion and polarizing filters.",
+  alternates: { canonical: "/equipment/filters" },
 };
 
 export default async function FiltersPage() {

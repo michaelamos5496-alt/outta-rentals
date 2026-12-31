@@ -8,6 +8,7 @@ export const revalidate = 86400; // daily safety net — admin edits refresh it 
 export const metadata: Metadata = {
   title: "Monitors",
   description: "On-camera and production monitoring.",
+  alternates: { canonical: "/equipment/monitors" },
 };
 
 export default async function MonitorsPage() {

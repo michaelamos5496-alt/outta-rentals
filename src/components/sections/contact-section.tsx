@@ -113,6 +113,13 @@ function ContactSection({ headingLevel = "h1", compact = false }: { headingLevel
                 </div>
               ))}
             </motion.dl>
+
+            {!compact && (
+              <motion.p variants={slideUp(0.1)} className="mt-10 max-w-xl text-sm leading-relaxed text-black/70">
+                We rent camera, lens, lighting, grip and film audio gear. We don&apos;t rent PA speakers, projectors or
+                event sound systems.
+              </motion.p>
+            )}
           </motion.div>
 
           <motion.div

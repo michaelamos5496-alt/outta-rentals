@@ -8,6 +8,7 @@ export const revalidate = 86400; // daily safety net — admin edits refresh it 
 export const metadata: Metadata = {
   title: "Matte Boxes",
   description: "Lens shading and filter-mounting systems.",
+  alternates: { canonical: "/equipment/matte-boxes" },
 };
 
 export default async function MatteBoxesPage() {

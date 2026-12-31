@@ -9,6 +9,7 @@ export const revalidate = 86400; // daily safety net — admin edits refresh it 
 export const metadata: Metadata = {
   title: "Lenses",
   description: "Cine and photo lenses — primes, zooms and specialty glass.",
+  alternates: { canonical: "/equipment/lenses" },
 };
 
 export default async function LensesPage() {
