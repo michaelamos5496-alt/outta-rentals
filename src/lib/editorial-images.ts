@@ -72,8 +72,8 @@ export const heroProductImages: Record<string, string> = {
 };
 
 /**
- * Christmas-set versions of hero shots, swapped in 1 Dec – 6 Jan (same
- * window as the festive logo/favicon). Falls back to `heroProductImages`.
+ * Christmas-set versions of hero shots, swapped in for the Christmas season
+ * (dates in `@/lib/season`). Falls back to `heroProductImages`.
  */
 export const christmasHeroProductImages: Record<string, string> = {
   "sony-fx3": "/equipment/sony-fx3-rig-christmas.jpg",

@@ -271,7 +271,7 @@
     animation-play-state: paused;
   }
 }
-/* Seasonal string lights under the navbar (see christmas-touches.tsx). */
+/* Seasonal string lights under the navbar (see seasonal-touches.tsx). */
 .festive-lights::before {
   content: "";
   position: absolute;

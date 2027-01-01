@@ -18,7 +18,8 @@ import {
   heroProductImages,
   isolatedProductPhotos,
 } from "@/lib/editorial-images";
-import { useChristmasSeason } from "@/components/layout/christmas-touches";
+import { Fireworks } from "@/components/layout/new-year-effects";
+import { useSeason } from "@/components/layout/seasonal-touches";
 import type { DemoProduct } from "@/lib/catalogue";
 
 if (typeof window !== "undefined") {
@@ -40,7 +41,7 @@ function Hero({ products }: { products: DemoProduct[] }) {
   const [paused, setPaused] = React.useState(false);
   const product = products[index];
   const headingRef = React.useRef<HTMLHeadingElement>(null);
-  const christmas = useChristmasSeason();
+  const season = useSeason();
 
   React.useEffect(() => {
     if (paused || products.length <= 1) return;
@@ -101,7 +102,7 @@ function Hero({ products }: { products: DemoProduct[] }) {
   }
 
   const dedicatedHeroImage =
-    (christmas ? christmasHeroProductImages[product.slug] : undefined) ?? heroProductImages[product.slug];
+    (season === "christmas" ? christmasHeroProductImages[product.slug] : undefined) ?? heroProductImages[product.slug];
   const image = dedicatedHeroImage ?? getProductImage(product.slug);
   // Without a dedicated wide hero shot, products with isolated studio
   // photography (square, product centered) get cropped hard by a full-bleed
@@ -157,6 +158,7 @@ function Hero({ products }: { products: DemoProduct[] }) {
             </motion.div>
           </AnimatePresence>
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/60" />
+          {season === "new-year" ? <Fireworks /> : null}
         </div>
 
         <Container className="relative flex min-h-[max(22rem,calc(85svh-7.5rem-env(safe-area-inset-bottom)))] items-end pb-14 sm:min-h-[max(22rem,calc(85svh-8rem-env(safe-area-inset-bottom)))] sm:pb-16 lg:min-h-[calc(84vh-4rem)]">

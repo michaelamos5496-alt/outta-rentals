@@ -2,35 +2,43 @@
 
 import * as React from "react";
 
-/**
- * Seasonal Christmas touches — string lights under the navbar and a light
- * snowfall. Only active 1 Dec → 6 Jan (checked in the visitor's browser,
- * so it switches itself on and off without a deploy). Purely decorative:
- * aria-hidden, pointer-events none, and skipped for reduced-motion users.
- */
-function isChristmasSeason(now = new Date()) {
-  const month = now.getMonth(); // 0 = Jan, 11 = Dec
-  const day = now.getDate();
-  return month === 11 || (month === 0 && day <= 6);
-}
+import { Confetti } from "@/components/layout/new-year-effects";
+import { getSeason, type Season } from "@/lib/season";
 
-function useChristmasSeason() {
-  const [active, setActive] = React.useState(false);
+/**
+ * Seasonal touches — string lights under the navbar, a light snowfall
+ * (Christmas) or gold confetti (New Year), and the matching tab icon. The
+ * dates live in `@/lib/season` and are checked in the visitor's browser, so
+ * themes switch on and off without a deploy. Purely decorative: aria-hidden,
+ * pointer-events none, and motion is skipped for reduced-motion users.
+ */
+function useSeason() {
+  const [season, setSeason] = React.useState<Season | null>(null);
   React.useEffect(() => {
     // Client-only: the server-rendered page is cached, so the date has to
     // be read in the browser to switch on/off on the right day.
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the visitor's clock after hydration
-    setActive(isChristmasSeason());
+    setSeason(getSeason());
   }, []);
-  return active;
+  return season;
 }
 
-const BULB_COLORS = ["#e5484d", "#f5c542", "#ffffff", "#3fbf5f"];
+/** Logo for the navbar and mobile menu; both editions share one 990×475 frame. */
+const seasonalLogos: Record<Season, string> = {
+  christmas: "/brand/outta-logo-christmas.png",
+  "new-year": "/brand/outta-logo-new-year.png",
+};
+
+const BULB_COLORS: Record<Season, string[]> = {
+  christmas: ["#e5484d", "#f5c542", "#ffffff", "#3fbf5f"],
+  "new-year": ["#f2c14e", "#ffffff", "#ffe7ad"],
+};
 
 /** A row of small twinkling bulbs hanging from the bottom of the nav bar. */
 function FestiveLights() {
-  const active = useChristmasSeason();
-  if (!active) return null;
+  const season = useSeason();
+  if (!season) return null;
+  const colors = BULB_COLORS[season];
 
   return (
     <div
@@ -44,7 +52,7 @@ function FestiveLights() {
             className="festive-bulb"
             style={
               {
-                "--bulb": BULB_COLORS[i % BULB_COLORS.length],
+                "--bulb": colors[i % colors.length],
                 "--delay": `${(i * 0.37) % 3}s`,
                 marginTop: i % 2 ? "3px" : "0px",
               } as React.CSSProperties
@@ -68,11 +76,9 @@ interface Flake {
 
 /** Sparse, slow snowfall drawn on one fixed canvas. */
 function Snowfall() {
-  const active = useChristmasSeason();
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
 
   React.useEffect(() => {
-    if (!active) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
@@ -139,9 +145,7 @@ function Snowfall() {
       window.removeEventListener("resize", resize);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [active]);
-
-  if (!active) return null;
+  }, []);
 
   return (
     <canvas
@@ -152,16 +156,24 @@ function Snowfall() {
   );
 }
 
+/** Whatever falls down the page this season. */
+function SeasonalFall() {
+  const season = useSeason();
+  if (season === "christmas") return <Snowfall />;
+  if (season === "new-year") return <Confetti />;
+  return null;
+}
+
 /**
- * Swaps the tab icon (and the iOS home-screen icon) for the Santa-hat
- * camera during the season. The <link> tags come from the root layout's
+ * Swaps the tab icon (and the iOS home-screen icon) for the Santa-hat or
+ * party-hat camera during the season. The <link> tags come from the root layout's
  * metadata, which is cached server-side, so the swap happens here in the
  * browser instead — same date rule as everything else in this file.
  */
-function ChristmasFavicon() {
-  const active = useChristmasSeason();
+function SeasonalFavicon() {
+  const season = useSeason();
   React.useEffect(() => {
-    if (!active) return;
+    if (!season) return;
     const swapped: { el: HTMLLinkElement; href: string; type: string | null }[] = [];
     const done = new WeakSet<HTMLLinkElement>();
     const swap = (selector: string, href: string) => {
@@ -174,8 +186,8 @@ function ChristmasFavicon() {
       });
     };
     const swapAll = () => {
-      swap('link[rel="icon"], link[rel="shortcut icon"]', "/brand/outta-favicon-christmas.png");
-      swap('link[rel="apple-touch-icon"]', "/brand/outta-apple-touch-christmas.png");
+      swap('link[rel="icon"], link[rel="shortcut icon"]', `/brand/outta-favicon-${season}.png`);
+      swap('link[rel="apple-touch-icon"]', `/brand/outta-apple-touch-${season}.png`);
     };
     swapAll();
     // Next.js can insert its metadata <link>s again after hydration (and on
@@ -190,8 +202,8 @@ function ChristmasFavicon() {
         else el.removeAttribute("type");
       }
     };
-  }, [active]);
+  }, [season]);
   return null;
 }
 
-export { ChristmasFavicon, FestiveLights, Snowfall, isChristmasSeason, useChristmasSeason };
+export { FestiveLights, SeasonalFall, SeasonalFavicon, seasonalLogos, useSeason };

@@ -1,12 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { Gift, MessageCircleQuestion } from "lucide-react";
+import { Gift, MessageCircleQuestion, PartyPopper } from "lucide-react";
 
 import { Modal } from "@/components/ui/modal";
-import { useChristmasSeason, isChristmasSeason } from "@/components/layout/christmas-touches";
-import { ChristmasEnvelope } from "@/components/consultation/christmas-envelope";
+import { useSeason } from "@/components/layout/seasonal-touches";
+import { SeasonalEnvelope } from "@/components/consultation/seasonal-envelope";
 import { ConsultationRequestForm } from "@/components/consultation/consultation-request-form";
+import { getSeason } from "@/lib/season";
 
 const AUTO_OPEN_DELAY_MS = 5000;
 const SEEN_KEY = "outta-consultation-seen";
@@ -46,11 +47,12 @@ function isTyping(): boolean {
  * floating action, not two. Desktop keeps both, so there it stays the
  * labeled pill on the opposite corner from the nav FAB.
  *
- * During the Christmas season (1 Dec → 6 Jan, same rule as the snowfall) it
- * shows a Christmas envelope instead, on every page load; the consultation form returns by itself.
+ * During the Christmas and New Year seasons (dates in `@/lib/season`) it
+ * shows a greeting envelope instead, on every page load; the consultation
+ * form returns by itself.
  */
 function ConsultationPopup() {
-  const christmas = useChristmasSeason();
+  const season = useSeason();
   const [open, setOpen] = React.useState(false);
   const [shown, setShown] = React.useState(false);
 
@@ -58,9 +60,9 @@ function ConsultationPopup() {
     const timer = setTimeout(() => {
       setShown(true);
       if (isTyping()) return;
-      // The Christmas envelope greets on every page load; the consultation
+      // The seasonal envelope greets on every page load; the consultation
       // form only once per session.
-      if (!isChristmasSeason()) {
+      if (!getSeason()) {
         if (hasSeenThisSession()) return;
         markSeenThisSession();
       }
@@ -74,7 +76,14 @@ function ConsultationPopup() {
     if (!next) setShown(true);
   }
 
-  const Icon = christmas ? Gift : MessageCircleQuestion;
+  const Icon =
+    season === "christmas" ? Gift : season === "new-year" ? PartyPopper : MessageCircleQuestion;
+  const label =
+    season === "christmas"
+      ? "Season's Greetings"
+      : season === "new-year"
+        ? "Happy New Year"
+        : "Request Consultation";
 
   return (
     <>
@@ -82,7 +91,7 @@ function ConsultationPopup() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label={christmas ? "Open our Christmas message" : "Request a consultation"}
+          aria-label={season ? `${label} — open our message` : "Request a consultation"}
           className="fixed right-4 bottom-28 z-40 flex size-14 items-center justify-center rounded-full bg-brand text-brand-foreground shadow-xl transition-transform hover:scale-105 lg:left-6 lg:right-auto lg:bottom-6 lg:size-auto lg:justify-start lg:gap-2 lg:border lg:border-white/40 lg:bg-white/35 lg:py-3 lg:pr-4 lg:pl-3 lg:text-foreground lg:shadow-[0_8px_32px_-4px_rgba(0,0,0,0.25)] lg:backdrop-blur-xl lg:backdrop-saturate-150"
         >
           <Icon
@@ -91,13 +100,13 @@ function ConsultationPopup() {
             aria-hidden
           />
           <span className="hidden text-sm font-medium whitespace-nowrap lg:inline">
-            {christmas ? "Season's Greetings" : "Request Consultation"}
+            {label}
           </span>
         </button>
       ) : null}
 
-      {christmas ? (
-        <ChristmasEnvelope open={open} onOpenChange={handleOpenChange} />
+      {season ? (
+        <SeasonalEnvelope season={season} open={open} onOpenChange={handleOpenChange} />
       ) : (
         <Modal
           open={open}

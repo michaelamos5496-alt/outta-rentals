@@ -31,7 +31,7 @@ import { Modal } from "@/components/ui/modal";
 import { useMobileNav } from "@/components/layout/mobile-nav-provider";
 import { useKit } from "@/components/kit/kit-provider";
 import { formatPrice } from "@/lib/currency";
-import { FestiveLights, useChristmasSeason } from "@/components/layout/christmas-touches";
+import { FestiveLights, seasonalLogos, useSeason } from "@/components/layout/seasonal-touches";
 
 function useDebouncedValue<T>(value: T, delayMs: number): T {
   const [debounced, setDebounced] = React.useState(value);
@@ -396,7 +396,7 @@ function Navbar() {
   const [searchOpen, setSearchOpen] = React.useState(false);
   const { itemCount, openDrawer, hydrated } = useKit();
   const pathname = usePathname();
-  const christmas = useChristmasSeason();
+  const season = useSeason();
 
   return (
     <header data-slot="navbar" className="sticky top-0 z-40 w-full">
@@ -420,12 +420,12 @@ function Navbar() {
               href="/"
               className="inline-flex shrink-0 items-center rounded-lg bg-white px-3 py-1.5 sm:px-4 sm:py-2"
             >
-              {/* Christmas edition (Santa hat + holly) 1 Dec – 6 Jan; it's a
-                  taller crop, so it gets a touch more height to keep the
+              {/* Christmas (Santa hat) and New Year (party hat) editions are
+                  a taller crop, so they get a touch more height to keep the
                   wordmark the same size. */}
-              {christmas ? (
+              {season ? (
                 <Image
-                  src="/brand/outta-logo-christmas.png"
+                  src={seasonalLogos[season]}
                   unoptimized
                   alt={siteConfig.name}
                   width={990}
@@ -546,9 +546,9 @@ function Navbar() {
           >
             <Container className="flex h-full flex-col overflow-y-auto pb-8">
               <div className="flex h-16 shrink-0 items-center justify-between sm:h-20">
-                {christmas ? (
+                {season ? (
                   <Image
-                    src="/brand/outta-logo-christmas.png"
+                    src={seasonalLogos[season]}
                     unoptimized
                     alt={siteConfig.name}
                     width={990}

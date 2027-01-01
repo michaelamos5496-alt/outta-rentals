@@ -13,7 +13,7 @@ import { ConsultationPopup } from "@/components/consultation/consultation-popup"
 import { QuickViewProvider } from "@/components/catalogue/quick-view-provider";
 import { EquipmentQuickView } from "@/components/catalogue/equipment-quick-view";
 import { SimulatorWarmup } from "@/components/catalogue/simulator-warmup";
-import { ChristmasFavicon, Snowfall } from "@/components/layout/christmas-touches";
+import { SeasonalFall, SeasonalFavicon } from "@/components/layout/seasonal-touches";
 
 /**
  * The admin backend has its own header/sidebar chrome (see
@@ -49,8 +49,8 @@ function SiteChrome({ children }: { children: React.ReactNode }) {
         <ConsultationPopup />
         <EquipmentQuickView />
         <SimulatorWarmup />
-        <Snowfall />
-        <ChristmasFavicon />
+        <SeasonalFall />
+        <SeasonalFavicon />
       </QuickViewProvider>
     </MobileNavProvider>
   );
