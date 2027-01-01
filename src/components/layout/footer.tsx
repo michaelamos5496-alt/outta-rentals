@@ -6,7 +6,8 @@ import { Container } from "@/components/ui/container";
 import { Divider } from "@/components/ui/divider";
 
 function Footer() {
-  const year = new Date().getFullYear();
+  // The year the site was first published — fixed on purpose.
+  const year = 2026;
 
   return (
     <footer
